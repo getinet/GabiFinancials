@@ -7,6 +7,7 @@ let billOwner = null;
 let payer = null;
 let catRange = "month";
 let historyMonth = null; // null = current month, "all" = everything
+let viewMonth = null;    // month shown on Home, "YYYY-MM"; null = this month
 let justLogged = null;   // bill id to animate
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -25,6 +26,10 @@ const testDate = () => (data.test_mode && /^\d{4}-\d{2}-\d{2}$/.test(localStorag
 const now = () => (testDate() ? new Date(testDate() + "T12:00:00") : new Date());
 const today = () => isoDate(now());
 const thisMonth = () => today().slice(0, 7);
+const curMonth = () => viewMonth || thisMonth();
+// New entries are dated today, or the 1st of the month being viewed when that is another month.
+const entryDate = () => (curMonth() === thisMonth() ? today() : curMonth() + "-01");
+const shiftMonth = (ym, n) => { const d = asDate(ym); d.setMonth(d.getMonth() + n); return isoDate(d).slice(0, 7); };
 const asDate = (iso) => new Date(iso.length === 7 ? iso + "-01T00:00:00" : iso + "T00:00:00");
 const monthName = (ym, style = "long") => asDate(ym).toLocaleDateString(undefined, { month: style, year: "numeric" });
 const sum = (arr) => arr.reduce((a, e) => a + e.amount_cents, 0);
@@ -143,6 +148,7 @@ function renderTestBar() {
     if (!m) localStorage.removeItem("gabi:testDate");
     else { const d = now(); localStorage.setItem("gabi:testDate", isoDate(new Date(d.getFullYear(), d.getMonth() + m, Math.min(d.getDate(), 28)))); }
     historyMonth = null;
+    viewMonth = null;
     render();
   }));
 }
@@ -155,6 +161,7 @@ function render() {
   btn.style.setProperty("--me-on", onColorOf(me));
   btn.title = me;
   renderBalance();
+  renderMonthNav();
   renderMonth();
   renderBills();
   renderRecent();
@@ -183,8 +190,32 @@ function renderBalance() {
   $("#settle-btn").onclick = () => openSettle(o);
 }
 
+function setViewMonth(ym) {
+  viewMonth = ym && ym !== thisMonth() ? ym : null;
+  historyMonth = viewMonth; // Activity follows the month picked on Home
+  render();
+}
+
+function renderMonthNav() {
+  const ym = curMonth(), isNow = ym === thisMonth();
+  $("#month-nav").innerHTML = `
+    <button class="mn-step" data-n="-1" aria-label="Previous month">${icon("chev-left")}</button>
+    <label class="mn-label">
+      <span><b>${esc(monthName(ym))}</b>${isNow ? "<small>This month</small>" : ""}</span>
+      <input type="month" id="month-pick" value="${ym}" aria-label="Pick a month">
+    </label>
+    <button class="mn-step" data-n="1" aria-label="Next month">${icon("chev-right")}</button>
+    ${isNow ? "" : '<button class="text-btn mn-today">This month</button>'}`;
+  $$(".mn-step", $("#month-nav")).forEach((b) => (b.onclick = () => setViewMonth(shiftMonth(ym, +b.dataset.n))));
+  const pick = $("#month-pick");
+  pick.onchange = () => /^\d{4}-\d{2}$/.test(pick.value) && setViewMonth(pick.value);
+  pick.onclick = (e) => { try { e.preventDefault(); pick.showPicker(); } catch {} };
+  const back = $(".mn-today", $("#month-nav"));
+  if (back) back.onclick = () => setViewMonth(null);
+}
+
 function renderMonth() {
-  const ym = thisMonth();
+  const ym = curMonth();
   const ex = data.expenses.filter((e) => e.created_at.startsWith(ym));
   const o = owes(balance(ex));
   const mon = asDate(ym).toLocaleDateString(undefined, { month: "long" });
@@ -197,7 +228,7 @@ function renderMonth() {
 }
 
 function billAdded(bill) {
-  const ym = thisMonth();
+  const ym = curMonth();
   return data.expenses.find((e) => e.payer === bill.owner && (e.name || e.category) === bill.name && e.created_at.startsWith(ym));
 }
 
@@ -215,7 +246,7 @@ function renderBills() {
     $("#empty-add-bill").onclick = openBills;
     return;
   }
-  const ym = thisMonth();
+  const ym = curMonth();
   const logged = bills.filter(billAdded).length;
   box.innerHTML = bills.map((x) => {
     const hit = billAdded(x);
@@ -228,7 +259,7 @@ function renderBills() {
       <span class="amt ${hit ? "muted" : ""}">${amt}</span>
       <span class="check">${icon("check")}</span></button>`;
   }).join("");
-  box.setAttribute("aria-label", `${logged} of ${bills.length} logged this month`);
+  box.setAttribute("aria-label", `${logged} of ${bills.length} logged in ${monthName(ym)}`);
   justLogged = null;
   $$(".bill", box).forEach((b) => (b.onclick = () => {
     if (b.classList.contains("done") || b.classList.contains("theirs")) return;
@@ -243,8 +274,9 @@ async function addBill(bill) {
     if (!amount) return;
   }
   justLogged = bill.id;
-  const res = await api("POST", "expenses", { payer: bill.owner, amount_cents: amount, category: bill.category || "Other", name: bill.name, note: "", created_at: today() });
-  const added = res.expenses.find((e) => e.name === bill.name && e.payer === bill.owner && e.created_at === today());
+  const when = entryDate();
+  const res = await api("POST", "expenses", { payer: bill.owner, amount_cents: amount, category: bill.category || "Other", name: bill.name, note: "", created_at: when });
+  const added = res.expenses.find((e) => e.name === bill.name && e.payer === bill.owner && e.created_at === when);
   toast(`Logged ${bill.name}, ${fmt(amount)}`, added && { label: "Undo", run: () => api("DELETE", "expenses/" + added.id) });
 }
 
@@ -299,7 +331,7 @@ function renderRecent() {
 
 function renderHistory() {
   const sel = $("#history-month");
-  const months = new Set([thisMonth(), ...data.expenses.map((e) => e.created_at.slice(0, 7)), ...data.settlements.map((s) => s.created_at.slice(0, 7))]);
+  const months = new Set([thisMonth(), curMonth(), ...data.expenses.map((e) => e.created_at.slice(0, 7)), ...data.settlements.map((s) => s.created_at.slice(0, 7))]);
   const cur = historyMonth === "all" ? "all" : historyMonth && months.has(historyMonth) ? historyMonth : thisMonth();
   sel.innerHTML = [...months].sort().reverse().map((m) => `<option value="${m}" ${m === cur ? "selected" : ""}>${monthName(m)}</option>`).join("")
     + `<option value="all" ${cur === "all" ? "selected" : ""}>All time</option>`;
@@ -379,7 +411,7 @@ function catRows(totals, limit = Infinity) {
 }
 
 function renderHomeCats() {
-  const ym = thisMonth();
+  const ym = curMonth();
   const totals = {};
   for (const e of data.expenses) if (e.created_at.startsWith(ym)) totals[e.category] = (totals[e.category] || 0) + e.amount_cents;
   $("#home-cats-title").textContent = `Where ${asDate(ym).toLocaleDateString(undefined, { month: "long" })} went`;
@@ -421,8 +453,9 @@ function openExpense(e) {
   f.category.value = e ? e.category : "";
   f.name.value = e ? e.name || "" : "";
   f.note.value = e ? e.note || "" : "";
-  f.created_at.value = e ? e.created_at : today();
-  $("[data-month]", f).textContent = e && !e.created_at.startsWith(thisMonth()) ? monthName(e.created_at.slice(0, 7)) : `This month (${monthName(thisMonth())})`;
+  f.created_at.value = e ? e.created_at : entryDate();
+  const em = f.created_at.value.slice(0, 7);
+  $("[data-month]", f).textContent = em === thisMonth() ? `This month (${monthName(em)})` : monthName(em);
   payer = e ? e.payer : me;
   renderPayer();
   renderCategories();

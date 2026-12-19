@@ -403,3 +403,22 @@ dialog.signin > form { padding: 1.75rem 1.25rem 1.25rem; display: grid; gap: 1re
 /* Import sheet */
 .import-lead { font-weight: 600; padding: 0 .25rem; }
 #import-summary .frow b { flex: 1; min-width: 0; text-align: right; font-weight: 400; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Home month switcher: ‹ December 2026 › above that month's tiles */
+.month-nav { display: flex; align-items: center; gap: .25rem; margin-bottom: -.875rem; }
+.mn-step {
+  width: 2.25rem; height: 2.25rem; flex: none; border: 0; border-radius: 50%; background: var(--card); box-shadow: var(--shadow);
+  color: var(--accent-text); display: grid; place-items: center; cursor: pointer;
+}
+.mn-step .ic { width: 1.125rem; height: 1.125rem; }
+.mn-step:active { transform: scale(.94); }
+.mn-step:disabled { color: var(--ink-3); opacity: .45; box-shadow: none; background: var(--fill); cursor: default; }
+.mn-label { position: relative; flex: 1; min-width: 0; display: flex; justify-content: center; cursor: pointer; padding: .25rem .5rem; border-radius: 10px; }
+.mn-label > span { display: grid; justify-items: center; line-height: 1.2; }
+.mn-label b { font-size: 1.0625rem; font-weight: 600; }
+.mn-label small { font-size: .75rem; color: var(--ink-2); }
+.mn-label:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.mn-label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The native month input covers the label so a tap opens the system month picker. */
+.mn-label input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; cursor: pointer; }
+.mn-today { flex: none; font-size: .9375rem; }
