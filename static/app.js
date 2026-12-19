@@ -601,10 +601,16 @@ function renderMenu() {
       ${["light", "system", "dark"].map((v) => `<button data-theme="${v}" role="radio" aria-checked="${v === t}" aria-selected="${v === t}">${v[0].toUpperCase() + v.slice(1)}</button>`).join("")}
     </div>
     <div class="menu-sep"></div>
+    <div class="menu-label">Data</div>
+    <a class="menu-item" href="/api/export" download data-act="export">Download data</a>
+    <button class="menu-item" data-act="import">Import data…</button>
+    <div class="menu-sep"></div>
     <button class="menu-item" data-act="password">Change password</button>
     <button class="menu-item danger" data-act="signout">Sign out</button>`;
   $$("[data-theme]", menu).forEach((b) => (b.onclick = () => { localStorage.setItem("gabi:theme", b.dataset.theme); applyTheme(); renderMenu(); }));
   $("[data-act=password]", menu).onclick = () => { menu.hidePopover(); openPassword(); };
+  $("[data-act=export]", menu).onclick = () => menu.hidePopover();
+  $("[data-act=import]", menu).onclick = () => { menu.hidePopover(); $("#import-file").value = ""; $("#import-file").click(); };
   $("[data-act=signout]", menu).onclick = async () => {
     menu.hidePopover();
     await fetch("/api/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
@@ -629,6 +635,42 @@ $("#password-form").onsubmit = async (ev) => {
   if (!res.ok) { $("#password-err").textContent = json.error || "That didn't work. Try again."; return; }
   $("#dlg-password").close();
   toast("Password changed");
+};
+
+// ---------- import ----------
+let importing = null;
+$("#import-file").onchange = async (ev) => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  let d;
+  try { d = JSON.parse(await file.text()); } catch { d = null; }
+  if (!d || d.app !== "GabiFi" || !Array.isArray(d.expenses)) { toast("That isn't a GabiFi data file."); return; }
+  importing = d;
+  const n = (k) => (Array.isArray(d[k]) ? d[k].length : 0);
+  const row = (label, value) => `<div class="frow"><span>${esc(label)}</span><b>${esc(value)}</b></div>`;
+  $("#import-summary").innerHTML =
+    row("File", file.name) + row("Exported", d.exported_at || "unknown") + row("People", (d.people || []).join(" and ")) +
+    row("Expenses", n("expenses")) + row("Bills", n("bills")) + row("Payments", n("settlements")) + row("Categories", n("categories"));
+  $("#import-err").textContent = "";
+  $("#dlg-import").showModal();
+};
+$("#import-form").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const btn = ev.submitter || $("#import-form [type=submit]");
+  btn.disabled = true;
+  try {
+    const res = await fetch("/api/import", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(importing) });
+    if (res.status === 401) { $("#dlg-import").close(); signedOut(); return; }
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) { $("#import-err").textContent = json.error || "That didn't work. Try again."; return; }
+    setData(json);
+    $("#dlg-import").close();
+    toast(`Imported ${json.expenses.length} expenses`);
+  } catch {
+    $("#import-err").textContent = "You're offline. Nothing was changed.";
+  } finally {
+    btn.disabled = false;
+  }
 };
 
 // ---------- nav ----------

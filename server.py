@@ -211,6 +211,61 @@ ROUTES = {
 TABLES = {"expenses": "expenses", "bills": "recurring_bills", "settlements": "settlements"}
 
 
+# ---------- export / import ----------
+# A plain JSON file with the household's data and nothing about sign-in: no passwords,
+# no server secret, no row ids. Import replaces all data but keeps passwords and sessions.
+EXPORT_FORMAT = 1
+EXPORT_COLS = {
+    "expenses": ("expenses", ("payer", "amount_cents", "category", "name", "note", "created_at"), expense_fields),
+    "bills": ("recurring_bills", ("owner", "name", "category", "amount_cents", "variable"), bill_fields),
+    "settlements": ("settlements", ("from_person", "to_person", "amount_cents", "note", "created_at"), settlement_fields),
+}
+
+
+def export_data(conn):
+    out = {"app": "GabiFi", "format": EXPORT_FORMAT, "exported_at": time.strftime("%Y-%m-%d"), "people": list(PEOPLE),
+           "categories": [r["name"] for r in conn.execute("SELECT name FROM categories ORDER BY position")]}
+    for key, (table, cols, _) in EXPORT_COLS.items():
+        out[key] = rows(conn.execute(f"SELECT {', '.join(cols)} FROM {table} ORDER BY rowid"))
+    return out
+
+
+def import_data(conn, b):
+    if b.get("app") != "GabiFi" or b.get("format") != EXPORT_FORMAT:
+        raise BadRequest("That isn't a GabiFi data file.")
+    names = b.get("people")
+    if not isinstance(names, list) or set(names) != set(PEOPLE):
+        theirs = " and ".join(map(str, names)) if isinstance(names, list) else "other people"
+        raise BadRequest(f"This file is for {theirs}, but this GabiFi is set up for {' and '.join(PEOPLE)}.")
+    cats = b.get("categories")
+    if not isinstance(cats, list) or not 1 <= len(cats) <= 30:
+        raise BadRequest("The file's category list is missing or too long.")
+    cats = list(dict.fromkeys(text(c, max_len=60) for c in cats))
+    parsed = {}
+    for key, (_, _, parse) in EXPORT_COLS.items():
+        items = b.get(key)
+        if not isinstance(items, list) or len(items) > 100_000:
+            raise BadRequest(f"The file's {key} are missing.")
+        try:
+            parsed[key] = [parse(r) for r in items if isinstance(r, dict)]
+        except BadRequest as e:
+            raise BadRequest(f"A row in the file's {key} is invalid: {e}")
+        if len(parsed[key]) != len(items):
+            raise BadRequest(f"A row in the file's {key} is invalid.")
+    # Keep a copy of what is here now, next to the database.
+    backups = DB_PATH.parent / "backups"
+    backups.mkdir(exist_ok=True)
+    dest = sqlite3.connect(backups / f"before-import-{time.strftime('%Y%m%d-%H%M%S')}.db")
+    conn.backup(dest)
+    dest.close()
+    with conn:  # one transaction: all or nothing
+        conn.execute("DELETE FROM categories")
+        conn.executemany("INSERT INTO categories (name, position) VALUES (?,?)", [(n, i) for i, n in enumerate(cats)])
+        for key, (table, cols, _) in EXPORT_COLS.items():
+            conn.execute(f"DELETE FROM {table}")
+            conn.executemany(f"INSERT INTO {table} ({', '.join(cols)}) VALUES ({','.join('?' * len(cols))})", parsed[key])
+
+
 # ---------- auth: one password per person ----------
 # Passwords are PBKDF2-hashed in the users table. A session cookie names the person and is
 # signed with a server secret plus that person's current hash, so changing a password signs
@@ -298,9 +353,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.command != "HEAD":
             self.wfile.write(body)
 
-    def body(self):
+    def body(self, limit=64_000):
         n = int(self.headers.get("Content-Length") or 0)
-        if n > 64_000:
+        if n > limit:
             raise BadRequest("body too large")
         try:
             data = json.loads(self.rfile.read(n) or b"{}")
@@ -381,6 +436,13 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(200, state(conn, self.user), headers={"Cache-Control": "no-store"})
                 if parts == ["backup"] and method == "GET":
                     return self.backup(conn)
+                if parts == ["export"] and method == "GET":
+                    name = f"gabifi-{time.strftime('%Y-%m-%d')}.json"
+                    return self.send(200, json.dumps(export_data(conn), indent=1), headers={
+                        "Content-Disposition": f'attachment; filename="{name}"', "Cache-Control": "no-store"})
+                if parts == ["import"] and method == "POST":
+                    import_data(conn, self.body(limit=20_000_000))
+                    return self.send(200, state(conn, self.user), headers={"Cache-Control": "no-store"})
                 if not parts or parts[0] not in TABLES:
                     return self.send(404, {"error": "not found"})
 

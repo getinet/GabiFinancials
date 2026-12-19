@@ -76,11 +76,11 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 10px 40px rgb(0 0 0 / .18); min-width: 13rem;
 }
 .menu p { font-size: .8125rem; color: var(--ink-2); padding: .5rem .75rem .25rem; }
-.menu button {
-  display: flex; align-items: center; gap: .625rem; width: 100%; border: 0; background: none;
+.menu button, .menu a.menu-item {
+  display: flex; font: inherit; text-decoration: none; cursor: pointer; align-items: center; gap: .625rem; width: 100%; border: 0; background: none;
   padding: .625rem .75rem; border-radius: 10px; text-align: left;
 }
-.menu button:hover { background: var(--fill); }
+.menu button:hover, .menu a.menu-item:hover { background: var(--fill); }
 .menu .dot { width: 1.5rem; height: 1.5rem; border-radius: 50%; font-size: .75rem; font-weight: 600; display: grid; place-items: center; }
 .menu .ic { margin-left: auto; color: var(--accent); }
 
@@ -399,3 +399,7 @@ dialog.signin > form { padding: 1.75rem 1.25rem 1.25rem; display: grid; gap: 1re
 
 /* Wordmark: "Gabi" bold, "Fi" regular. */
 .fi { font-weight: 400; }
+
+/* Import sheet */
+.import-lead { font-weight: 600; padding: 0 .25rem; }
+#import-summary .frow b { flex: 1; min-width: 0; text-align: right; font-weight: 400; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

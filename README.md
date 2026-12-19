@@ -57,6 +57,10 @@ mkdir -p data && cp /path/to/old/household.db data/household.db
 
 On first start the server adds the new `settlements` table and any missing columns.
 
+## Moving data between servers
+
+In the avatar menu, **Download data** saves everything (expenses, recurring bills, payments and categories) as a `.json` file. **Import data…** on another GabiFi replaces all of its data with that file. Both GabiFi copies must use the same two names in `PEOPLE`. Passwords and sign-ins on the receiving copy stay as they are, and it saves a backup of what it had in `data/backups/` before importing. The file holds no passwords.
+
 ## Backups
 
 On the Stats tab, use **Download backup**, or fetch `GET /api/backup`. You can also copy `data/household.db` while the server is stopped.

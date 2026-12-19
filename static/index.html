@@ -308,6 +308,21 @@
     </form>
   </dialog>
 
+  <dialog id="dlg-import" class="sheet compact">
+    <form id="import-form">
+      <div class="sheet-head">
+        <button type="button" class="text-btn" data-close>Cancel</button>
+        <h3 tabindex="-1" autofocus>Import data</h3>
+        <button type="submit" class="text-btn strong">Import</button>
+      </div>
+      <p class="import-lead">Replace everything in GabiFi with this file?</p>
+      <div class="card form-rows" id="import-summary"></div>
+      <p class="err" id="import-err" role="alert"></p>
+      <p class="hint">This replaces all expenses, recurring bills, payments and categories for both of you. Passwords stay the same, and nobody is signed out. What's here now is saved as a backup on the server first.</p>
+    </form>
+  </dialog>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+
   <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>

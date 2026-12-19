@@ -1,6 +1,6 @@
 // App shell cached for offline/instant start. API calls always go to the network;
 // app.js keeps the last good state in localStorage for offline viewing.
-const CACHE = "gabi-v4";
+const CACHE = "gabi-v5";
 const SHELL = ["/", "/index.html", "/app.js", "/style.css", "/manifest.webmanifest", "/icon.svg", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (e) => {
