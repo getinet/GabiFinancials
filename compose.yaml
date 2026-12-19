@@ -1,0 +1,14 @@
+services:
+  gabi:
+    build: .
+    container_name: gabi
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      PEOPLE: "Alex,Sam"
+    # Each person signs in with their own password. Set them once with:
+    #   docker compose exec gabi python3 server.py set-password Alex
+    #   docker compose exec gabi python3 server.py set-password Sam

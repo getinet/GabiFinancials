@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GabiFi</title>
+  <meta name="theme-color" content="#f2f2f7">
+  <script>
+    // Appearance before first paint: "light", "dark" or "system" (default), remembered per device.
+    (function () {
+      var t = localStorage.getItem("gabi:theme") || "system";
+      var dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.classList.toggle("dark", dark);
+    })();
+  </script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="GabiFi">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V12M10 20V5M15 20v-9M20 20v-5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="c-cart" viewBox="0 0 24 24"><path d="M3.5 4.5h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8l1.4-6.7H6.3M10 19.5h.01M17 19.5h.01"/></symbol>
+      <symbol id="c-dining" viewBox="0 0 24 24"><path d="M7 3.5v17M4.5 3.5v4.5a2.5 2.5 0 0 0 5 0V3.5M17 20.5v-17c-2 1-3 3.5-3 7h3"/></symbol>
+      <symbol id="c-fuel" viewBox="0 0 24 24"><path d="M5 20.5V5a1.5 1.5 0 0 1 1.5-1.5h6A1.5 1.5 0 0 1 14 5v15.5M3.5 20.5h12M5 10h9M14 8.5l3 2.5v6.5a1.5 1.5 0 0 0 3 0V8l-2.5-2.5"/></symbol>
+      <symbol id="c-house" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM10 20v-5.5h4V20"/></symbol>
+      <symbol id="c-bolt" viewBox="0 0 24 24"><path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12z"/></symbol>
+      <symbol id="c-drop" viewBox="0 0 24 24"><path d="M12 3.5c3 3.8 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.7 6-10.5z"/></symbol>
+      <symbol id="c-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.8 7 9 4-1.2 7-4.7 7-9V6z"/></symbol>
+      <symbol id="c-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+      <symbol id="c-play" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></symbol>
+      <symbol id="c-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></symbol>
+      <symbol id="c-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 4 11l1.5-1.5 7 .5 4-4.5c.8-.8 2.5-1.2 3 -.7s.1 2.2-.7 3L14.3 12l.5 7-1.5 1.5-2.5-6.5L8 16.5V19l-1.5 1-1-3-3-1 1-1.5H6z"/></symbol>
+      <symbol id="c-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11zM9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+      <symbol id="c-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13.5 14-14 .5 9-5 14-12 14M5 19l7-7"/></symbol>
+      <symbol id="c-ticket" viewBox="0 0 24 24"><path d="M3.5 8a2 2 0 0 0 0 4v4.5h17V12a2 2 0 0 1 0-4V3.5h-17zM14 4v12" transform="translate(0 2)"/></symbol>
+      <symbol id="c-music" viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/></symbol>
+      <symbol id="c-wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12 12 0 0 1 17 0M6.5 12.8a7.5 7.5 0 0 1 11 0M9.5 16a3 3 0 0 1 5 0M12 19.5h.01"/></symbol>
+      <symbol id="c-car" viewBox="0 0 24 24"><path d="M4 16.5v-4l2-5h12l2 5v4zM4 16.5v2h3v-2M17 16.5v2h3v-2M4 12.5h16M7.5 14.5h.01M16.5 14.5h.01"/></symbol>
+      <symbol id="c-bed" viewBox="0 0 24 24"><path d="M3.5 19v-12M3.5 15h17v4M20.5 15v-3a2.5 2.5 0 0 0-2.5-2.5h-7.5V15M7 12.5h.01"/></symbol>
+      <symbol id="c-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4M9 12.5h6M9 16h6"/></symbol>
+      <symbol id="c-bug" viewBox="0 0 24 24"><path d="M8 9.5a4 4 0 0 1 8 0V14a4 4 0 0 1-8 0zM12 9.5v8.5M8 12H4.5M19.5 12H16M8.5 16.5 5.5 19M15.5 16.5l3 2.5M8.5 7.5 6 5M15.5 7.5 18 5"/></symbol>
+      <symbol id="c-kid" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.5"/><path d="M8 20.5v-5.5H6.5l1.5-5h8l1.5 5H16v5.5M10.5 20.5v-4h3v4"/></symbol>
+      <symbol id="c-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 10.2 20.5 12l-6.7 1.8L12 20.5l-1.8-6.7L3.5 12l6.7-1.8z"/></symbol>
+      <symbol id="c-dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 11.2 3.5 3.5 0 0 0 7 18zM4 4l16 16"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="shell">
+    <nav class="nav" aria-label="Main">
+      <div class="brand">Gabi<span class="fi">Fi</span></div>
+      <button class="add-desktop primary" data-action="add"><svg class="ic"><use href="#i-plus"/></svg>Add expense</button>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="home" aria-selected="true"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
+        <button role="tab" data-tab="activity" aria-selected="false"><svg class="ic"><use href="#i-list"/></svg><span>Activity</span></button>
+        <button role="tab" data-tab="stats" aria-selected="false"><svg class="ic"><use href="#i-chart"/></svg><span>Stats</span></button>
+      </div>
+    </nav>
+
+    <div class="page">
+      <header class="top">
+        <h1 id="page-title"><span class="title-m">Gabi<span class="fi">Fi</span></span><span class="title-d">Overview</span></h1>
+        <span class="top-actions">
+          <button class="top-add" data-action="add" aria-label="Add expense"><svg class="ic"><use href="#i-plus"/></svg></button>
+          <button class="avatar" id="me-btn" aria-haspopup="true" aria-label="Account and appearance"></button>
+        </span>
+      </header>
+
+      <div id="testbar" class="testbar" hidden></div>
+      <div id="offline" class="notice" hidden><svg class="ic"><use href="#i-cloud"/></svg>Offline. Showing saved data; changes need a connection.</div>
+
+      <main>
+        <!-- HOME -->
+        <section id="tab-home" class="tab home">
+          <div class="col">
+            <div class="card balance" id="balance"></div>
+            <div class="tiles" id="month-stats"></div>
+            <button class="primary wide add-home" data-action="add"><svg class="ic"><use href="#i-plus"/></svg>Add expense</button>
+            <div class="group">
+              <div class="group-head">
+                <h2>Recurring bills</h2>
+                <button class="text-btn" id="edit-bills">Edit</button>
+              </div>
+              <div class="seg" id="bill-owner" role="tablist"></div>
+              <div class="card rows" id="bills"></div>
+            </div>
+            <div class="group desktop-only">
+              <div class="group-head"><h2 id="home-cats-title">Where it went</h2><button class="text-btn" data-goto="stats">Stats</button></div>
+              <div class="card rows" id="home-cats"></div>
+            </div>
+          </div>
+          <div class="col desktop-only">
+            <div class="group">
+              <div class="group-head">
+                <h2>Recent activity</h2>
+                <button class="text-btn" data-goto="activity">See all</button>
+              </div>
+              <div class="card rows" id="recent"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACTIVITY -->
+        <section id="tab-activity" class="tab" hidden>
+          <div class="toolbar">
+            <label class="select-wrap"><span class="sr">Month</span><select id="history-month"></select></label>
+            <span class="muted" id="history-total"></span>
+          </div>
+          <div id="history"></div>
+        </section>
+
+        <!-- STATS -->
+        <section id="tab-stats" class="tab stats" hidden>
+          <div class="group">
+            <h2>All time</h2>
+            <div class="tiles four" id="alltime-stats"></div>
+          </div>
+          <div class="group">
+            <div class="group-head"><h2>Last 12 months</h2><div class="legend" id="legend"></div></div>
+            <div class="card chart" id="by-month"></div>
+          </div>
+          <div class="group">
+            <div class="group-head">
+              <h2>By category</h2>
+              <div class="seg small" id="cat-range" role="tablist">
+                <button data-v="month" aria-selected="true">Month</button>
+                <button data-v="year" aria-selected="false">Year</button>
+                <button data-v="all" aria-selected="false">All</button>
+              </div>
+            </div>
+            <div class="card rows" id="by-category"></div>
+          </div>
+          <div class="group">
+            <h2>Data</h2>
+            <div class="card rows">
+              <a class="row link-row" href="/api/backup" download>
+                <span class="glyph neutral"><svg class="ic"><use href="#i-download"/></svg></span>
+                <span class="row-main"><b>Download backup</b><small>A copy of the whole database</small></span>
+                <svg class="ic chev"><use href="#i-chev"/></svg>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+  <!-- person menu -->
+  <div class="menu" id="me-menu" popover></div>
+
+  <!-- add / edit expense -->
+  <dialog id="dlg-expense" class="sheet">
+    <form id="expense-form" autocomplete="off">
+      <div class="sheet-head">
+        <button type="button" class="text-btn" data-close>Cancel</button>
+        <h3 id="expense-form-title" tabindex="-1">New expense</h3>
+        <button type="submit" class="text-btn strong">Save</button>
+      </div>
+      <label class="amount-field">
+        <span class="sr">Amount</span>
+        <span class="cur">$</span>
+        <input name="amount" type="number" inputmode="decimal" step="0.01" min="0.01" required placeholder="0.00" autofocus>
+      </label>
+      <div class="card form-rows">
+        <label class="frow"><span>Title</span><input name="name" list="titles" required placeholder="e.g. Concert tickets"></label>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Category</span>
+        <div class="chips wrap" id="cat-chips" role="radiogroup" aria-label="Category"></div>
+        <input type="hidden" name="category">
+      </div>
+      <div class="card form-rows">
+        <div class="frow" id="payer-row"><span>Paid by</span><span class="frow-value" id="payer-name"></span></div>
+        <div class="frow"><span>Month</span><span class="frow-value" data-month></span></div><input type="hidden" name="created_at">
+        <label class="frow"><span>Note</span><input name="note" placeholder="Optional"></label>
+      </div>
+      <input type="hidden" name="id">
+      <button type="button" class="danger-btn" id="delete-expense" hidden>Delete expense</button>
+    </form>
+    <datalist id="titles"></datalist>
+  </dialog>
+
+  <!-- categories editor -->
+  <dialog id="dlg-quick" class="sheet compact">
+    <form id="quick-form" autocomplete="off">
+      <div class="sheet-head">
+        <span></span>
+        <h3 tabindex="-1" autofocus>Categories</h3>
+        <button type="button" class="text-btn strong" data-close>Done</button>
+      </div>
+      <p class="hint">Every expense goes in one of these. Both of you share the list. Removing one doesn't change past expenses.</p>
+      <div class="card rows" id="quick-list"></div>
+      <div class="card form-rows">
+        <div class="frow"><input name="name" placeholder="Add a category, e.g. Pets" style="text-align:left"><button type="submit" class="text-btn strong">Add</button></div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- amount for variable bill -->
+  <dialog id="dlg-amount" class="sheet compact">
+    <form id="amount-form">
+      <div class="sheet-head">
+        <button type="button" class="text-btn" data-close>Cancel</button>
+        <h3 id="dlg-amount-title"></h3>
+        <button type="submit" class="text-btn strong">Add</button>
+      </div>
+      <label class="amount-field">
+        <span class="sr">Amount</span><span class="cur">$</span>
+        <input id="dlg-amount-input" type="number" inputmode="decimal" step="0.01" min="0.01" required placeholder="0.00">
+      </label>
+      <p class="hint" id="dlg-amount-hint"></p>
+    </form>
+  </dialog>
+
+  <!-- settle -->
+  <dialog id="dlg-settle" class="sheet compact">
+    <form id="settle-form">
+      <div class="sheet-head">
+        <button type="button" class="text-btn" data-close>Cancel</button>
+        <h3 tabindex="-1" autofocus>Settle up</h3>
+        <button type="submit" class="text-btn strong">Record</button>
+      </div>
+      <p class="hint center" id="settle-desc"></p>
+      <label class="amount-field">
+        <span class="sr">Amount</span><span class="cur">$</span>
+        <input name="amount" type="number" inputmode="decimal" step="0.01" min="0.01" required>
+      </label>
+      <div class="card form-rows">
+        <div class="frow"><span>Month</span><span class="frow-value" data-month></span></div><input type="hidden" name="created_at">
+      </div>
+      <p class="hint">Records money one of you sent the other. It doesn't move any money itself.</p>
+    </form>
+  </dialog>
+
+  <!-- bills editor -->
+  <dialog id="dlg-bills" class="sheet tall">
+    <div class="sheet-head">
+      <span></span>
+      <h3 tabindex="-1" autofocus>Recurring bills</h3>
+      <button type="button" class="text-btn strong" data-close>Done</button>
+    </div>
+    <div class="card rows" id="bill-editor"></div>
+    <form id="bill-form" autocomplete="off">
+      <h4 id="bill-form-title">Add a bill</h4>
+      <input type="hidden" name="id">
+      <div class="card form-rows">
+        <label class="frow"><span>Name</span><input name="name" required placeholder="e.g. Electricity"></label>
+        <div class="frow"><span>Paid by</span><div class="seg small" id="bill-owner-seg"></div><input type="hidden" name="owner"></div>
+        <label class="frow"><span>Category</span><select name="category" required></select></label>
+        <label class="frow"><span>Amount</span><input name="amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00"></label>
+        <label class="frow toggle"><span>Changes monthly</span><input type="checkbox" name="variable" role="switch"></label>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="text-btn danger" id="bill-delete" hidden>Delete bill</button>
+        <button type="button" class="secondary" id="bill-cancel" hidden>Cancel</button>
+        <button type="submit" class="primary">Save bill</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- sign in -->
+  <dialog id="dlg-login" class="signin">
+    <form id="login-form">
+      <h3 class="signin-brand">Gabi<span class="fi">Fi</span></h3>
+      <p class="hint center">Who's signing in?</p>
+      <div class="seg" id="login-who" role="radiogroup" aria-label="Person"></div>
+      <input type="text" name="username" autocomplete="username" hidden>
+      <div class="card form-rows">
+        <label class="frow"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+      </div>
+      <p class="err" id="login-err" role="alert"></p>
+      <button class="primary wide">Sign in</button>
+    </form>
+  </dialog>
+
+  <!-- change password -->
+  <dialog id="dlg-password" class="sheet compact">
+    <form id="password-form">
+      <div class="sheet-head">
+        <button type="button" class="text-btn" data-close>Cancel</button>
+        <h3 tabindex="-1" autofocus>Change password</h3>
+        <button type="submit" class="text-btn strong">Save</button>
+      </div>
+      <input type="text" name="username" autocomplete="username" hidden>
+      <div class="card form-rows">
+        <label class="frow"><span>Current</span><input name="current" type="password" autocomplete="current-password" required></label>
+        <label class="frow"><span>New</span><input name="new" type="password" autocomplete="new-password" minlength="6" required placeholder="At least 6 characters"></label>
+        <label class="frow"><span>Again</span><input name="again" type="password" autocomplete="new-password" minlength="6" required></label>
+      </div>
+      <p class="err" id="password-err" role="alert"></p>
+      <p class="hint">Your other devices will need to sign in again.</p>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

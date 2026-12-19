@@ -1,0 +1,9 @@
+data/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+.DS_Store
+
+# impeccable review captures (regenerated each review)
+.impeccable/review/

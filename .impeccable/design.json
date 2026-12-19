@@ -1,0 +1,747 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T12:30:00Z",
+  "title": "Design System: Gabi",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#f2f2f7",
+        "dark": "#000000",
+        "tonalRamp": [
+          "#111114",
+          "#2c2c2e",
+          "#48484a",
+          "#6b6b70",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "#ffffff",
+        "dark": "#1c1c1e",
+        "tonalRamp": [
+          "#111114",
+          "#2c2c2e",
+          "#48484a",
+          "#6b6b70",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "fill": {
+        "role": "neutral",
+        "displayName": "Fill",
+        "canonical": "#f2f2f7",
+        "dark": "#2c2c2e",
+        "tonalRamp": [
+          "#111114",
+          "#2c2c2e",
+          "#48484a",
+          "#6b6b70",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111114",
+        "dark": "#f5f5f7",
+        "tonalRamp": [
+          "#111114",
+          "#2c2c2e",
+          "#48484a",
+          "#6b6b70",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#6b6b70",
+        "dark": "#a1a1a6",
+        "tonalRamp": [
+          "#111114",
+          "#2c2c2e",
+          "#48484a",
+          "#6b6b70",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary",
+        "canonical": "#737378",
+        "dark": "#8e8e93",
+        "tonalRamp": [
+          "#111114",
+          "#2c2c2e",
+          "#48484a",
+          "#6b6b70",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "separator": {
+        "role": "neutral",
+        "displayName": "Separator",
+        "canonical": "rgb(60 60 67 / .16)",
+        "dark": "rgb(84 84 88 / .55)",
+        "tonalRamp": [
+          "#111114",
+          "#2c2c2e",
+          "#48484a",
+          "#6b6b70",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "segment-track": {
+        "role": "neutral",
+        "displayName": "Segment Track",
+        "canonical": "rgb(118 118 128 / .12)",
+        "dark": "rgb(118 118 128 / .24)",
+        "tonalRamp": [
+          "#111114",
+          "#2c2c2e",
+          "#48484a",
+          "#6b6b70",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "owed-green": {
+        "role": "primary",
+        "displayName": "Owed Green",
+        "canonical": "#15803d",
+        "dark": "#30d158",
+        "tonalRamp": [
+          "#0b2e17",
+          "#0f4a24",
+          "#127035",
+          "#15803d",
+          "#22a052",
+          "#4ade80",
+          "#a7f0c0",
+          "#dcfce7"
+        ]
+      },
+      "owed-green-text": {
+        "role": "primary",
+        "displayName": "Owed Green Text",
+        "canonical": "#127035",
+        "dark": "#30d158",
+        "tonalRamp": [
+          "#0b2e17",
+          "#0f4a24",
+          "#127035",
+          "#15803d",
+          "#22a052",
+          "#4ade80",
+          "#a7f0c0",
+          "#dcfce7"
+        ]
+      },
+      "owed-green-soft": {
+        "role": "primary",
+        "displayName": "Owed Green Soft",
+        "canonical": "#dcfce7",
+        "dark": "rgb(48 209 88 / .16)",
+        "tonalRamp": [
+          "#0b2e17",
+          "#0f4a24",
+          "#127035",
+          "#15803d",
+          "#22a052",
+          "#4ade80",
+          "#a7f0c0",
+          "#dcfce7"
+        ]
+      },
+      "on-green": {
+        "role": "primary",
+        "displayName": "On Green",
+        "canonical": "#ffffff",
+        "dark": "#00210b",
+        "tonalRamp": [
+          "#0b2e17",
+          "#0f4a24",
+          "#127035",
+          "#15803d",
+          "#22a052",
+          "#4ade80",
+          "#a7f0c0",
+          "#dcfce7"
+        ]
+      },
+      "danger-red": {
+        "role": "error",
+        "displayName": "Danger Red",
+        "canonical": "#c62828",
+        "dark": "#ff6961",
+        "tonalRamp": [
+          "#3d0c0c",
+          "#651414",
+          "#931d1d",
+          "#c62828",
+          "#e04848",
+          "#ff6961",
+          "#ffb3ae",
+          "#ffe5e3"
+        ]
+      },
+      "person-a-indigo": {
+        "role": "secondary",
+        "displayName": "Person A Indigo",
+        "canonical": "#4f46e5",
+        "dark": "#8b8cf8",
+        "tonalRamp": [
+          "#1a1650",
+          "#2b2590",
+          "#3a33c0",
+          "#4f46e5",
+          "#6d66f0",
+          "#8b8cf8",
+          "#c3c4fc",
+          "#ebebfe"
+        ]
+      },
+      "on-person-a": {
+        "role": "secondary",
+        "displayName": "On Person A",
+        "canonical": "#ffffff",
+        "dark": "#0b0b2e",
+        "tonalRamp": [
+          "#1a1650",
+          "#2b2590",
+          "#3a33c0",
+          "#4f46e5",
+          "#6d66f0",
+          "#8b8cf8",
+          "#c3c4fc",
+          "#ebebfe"
+        ]
+      },
+      "person-b-amber": {
+        "role": "secondary",
+        "displayName": "Person B Amber",
+        "canonical": "#d97706",
+        "dark": "#fbbf24",
+        "tonalRamp": [
+          "#3a1f00",
+          "#5c3200",
+          "#8a4b04",
+          "#b45f05",
+          "#d97706",
+          "#f59e0b",
+          "#fcd68a",
+          "#fef3d7"
+        ]
+      },
+      "on-person-b": {
+        "role": "secondary",
+        "displayName": "On Person B",
+        "canonical": "#2a1700",
+        "dark": "#2a1700",
+        "tonalRamp": [
+          "#3a1f00",
+          "#5c3200",
+          "#8a4b04",
+          "#b45f05",
+          "#d97706",
+          "#f59e0b",
+          "#fcd68a",
+          "#fef3d7"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Ground (dark)",
+        "canonical": "#000000",
+        "dark": null,
+        "tonalRamp": [
+          "#111114",
+          "#2c2c2e",
+          "#48484a",
+          "#6b6b70",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "card-dark": {
+        "role": "neutral",
+        "displayName": "Card (dark)",
+        "canonical": "#1c1c1e",
+        "dark": null,
+        "tonalRamp": [
+          "#111114",
+          "#2c2c2e",
+          "#48484a",
+          "#6b6b70",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "fill-dark": {
+        "role": "neutral",
+        "displayName": "Fill (dark)",
+        "canonical": "#2c2c2e",
+        "dark": null,
+        "tonalRamp": [
+          "#111114",
+          "#2c2c2e",
+          "#48484a",
+          "#6b6b70",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#f5f5f7",
+        "dark": null,
+        "tonalRamp": [
+          "#111114",
+          "#2c2c2e",
+          "#48484a",
+          "#6b6b70",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "owed-green-dark": {
+        "role": "primary",
+        "displayName": "Owed Green (dark)",
+        "canonical": "#30d158",
+        "dark": null,
+        "tonalRamp": [
+          "#0b2e17",
+          "#0f4a24",
+          "#127035",
+          "#15803d",
+          "#22a052",
+          "#4ade80",
+          "#a7f0c0",
+          "#dcfce7"
+        ]
+      },
+      "person-a-indigo-dark": {
+        "role": "secondary",
+        "displayName": "Person A Indigo (dark)",
+        "canonical": "#8b8cf8",
+        "dark": null,
+        "tonalRamp": [
+          "#1a1650",
+          "#2b2590",
+          "#3a33c0",
+          "#4f46e5",
+          "#6d66f0",
+          "#8b8cf8",
+          "#c3c4fc",
+          "#ebebfe"
+        ]
+      },
+      "person-b-amber-dark": {
+        "role": "secondary",
+        "displayName": "Person B Amber (dark)",
+        "canonical": "#fbbf24",
+        "dark": null,
+        "tonalRamp": [
+          "#3a1f00",
+          "#5c3200",
+          "#8a4b04",
+          "#b45f05",
+          "#d97706",
+          "#f59e0b",
+          "#fcd68a",
+          "#fef3d7"
+        ]
+      },
+      "danger-red-dark": {
+        "role": "error",
+        "displayName": "Danger Red (dark)",
+        "canonical": "#ff6961",
+        "dark": null,
+        "tonalRamp": [
+          "#3d0c0c",
+          "#651414",
+          "#931d1d",
+          "#c62828",
+          "#e04848",
+          "#ff6961",
+          "#ffb3ae",
+          "#ffe5e3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "amount-entry": {
+        "displayName": "Amount Entry",
+        "purpose": "Amount field in the add sheet."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "The balance figure only; one per screen."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles in the top bar."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section heads."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Paid-tile totals."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text, row titles (500), text buttons, sheet titles (600)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Balance label, segmented options, sidebar items, chips, toast."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Row subtitles, tile labels, legend, hints, day headers."
+      },
+      "tab-label": {
+        "displayName": "Tab Label",
+        "purpose": "Mobile tab bar and chart month labels."
+      }
+    },
+    "darkSheetOverride": {
+      "ground": "#1c1c1e",
+      "card": "#2c2c2e",
+      "fill": "#3a3a3c",
+      "note": "Surfaces inside dialog.sheet lift one step in dark mode."
+    },
+    "fixedValues": [
+      {
+        "name": "segment-selected-dark",
+        "value": "#636366"
+      },
+      {
+        "name": "sidebar-dark",
+        "value": "#121214"
+      },
+      {
+        "name": "toast-bg",
+        "value": "#1c1c1e light / #3a3a3c dark"
+      },
+      {
+        "name": "toast-action",
+        "value": "#30d158"
+      },
+      {
+        "name": "switch-knob",
+        "value": "#ffffff"
+      }
+    ],
+    "shadows": [
+      {
+        "name": "card-whisper",
+        "value": "0 1px 2px rgb(0 0 0 / .04), 0 2px 8px rgb(0 0 0 / .04)",
+        "purpose": "Cards, tiles, chips, select pills, danger button. None in dark mode."
+      },
+      {
+        "name": "segment-thumb",
+        "value": "0 1px 3px rgb(0 0 0 / .12), 0 0 0 .5px rgb(0 0 0 / .04)",
+        "purpose": "Selected segment."
+      },
+      {
+        "name": "fab-lift",
+        "value": "0 6px 16px rgb(0 0 0 / .2), 0 2px 4px rgb(0 0 0 / .12)",
+        "purpose": "Floating add button."
+      },
+      {
+        "name": "popover",
+        "value": "0 10px 40px rgb(0 0 0 / .18)",
+        "purpose": "Person menu."
+      },
+      {
+        "name": "toast",
+        "value": "0 10px 30px rgb(0 0 0 / .25)",
+        "purpose": "Undo toast."
+      },
+      {
+        "name": "switch-knob",
+        "value": "0 2px 4px rgb(0 0 0 / .2)",
+        "purpose": "Switch knob."
+      }
+    ],
+    "materials": [
+      {
+        "name": "tab-bar",
+        "value": "color-mix(in srgb, var(--card) 86%, transparent); backdrop-filter: saturate(180%) blur(20px)",
+        "purpose": "Mobile tab bar."
+      },
+      {
+        "name": "sheet-backdrop",
+        "value": "rgb(0 0 0 / .32)",
+        "purpose": "Dialog backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Shared ease-out for every transition and keyframe."
+      },
+      {
+        "name": "press",
+        "value": "transform .15s var(--ease); scale(.97) buttons, scale(.94) FAB",
+        "purpose": "Tap feedback."
+      },
+      {
+        "name": "segment",
+        "value": ".2s var(--ease)",
+        "purpose": "Segment thumb and switch."
+      },
+      {
+        "name": "fab-away",
+        "value": "transform .25s var(--ease), opacity .2s; translateY(7rem)",
+        "purpose": "FAB hides off Home and on scroll down."
+      },
+      {
+        "name": "bill-pop",
+        "value": "scale .6 -> 1.12 -> 1 over .35s var(--ease)",
+        "purpose": "Newly logged bill check."
+      },
+      {
+        "name": "sheet-up",
+        "value": "translateY(100%) -> 0 over .32s var(--ease)",
+        "purpose": "Mobile sheet entrance."
+      },
+      {
+        "name": "pop-in",
+        "value": "opacity 0, scale(.96) -> 1 over .25s var(--ease)",
+        "purpose": "Desktop centred sheet entrance."
+      },
+      {
+        "name": "backdrop-fade",
+        "value": "opacity over .25s ease-out",
+        "purpose": "Sheet backdrop."
+      },
+      {
+        "name": "toast-in",
+        "value": "opacity 0, +.75rem -> 0 over .3s var(--ease)",
+        "purpose": "Toast entrance."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation-duration and transition-duration .01ms !important",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop",
+        "value": "900px",
+        "purpose": "Sidebar shell, two-column Home and Stats, centred sheets, FAB hidden."
+      }
+    ],
+    "icons": {
+      "grid": "24px",
+      "stroke": 1.75,
+      "caps": "round",
+      "fill": "none",
+      "interface": [
+        "i-home",
+        "i-list",
+        "i-chart",
+        "i-plus",
+        "i-check",
+        "i-arrow",
+        "i-close",
+        "i-download",
+        "i-chev",
+        "i-cloud"
+      ],
+      "category": [
+        "c-cart",
+        "c-dining",
+        "c-fuel",
+        "c-house",
+        "c-bolt",
+        "c-drop",
+        "c-shield",
+        "c-heart",
+        "c-play",
+        "c-phone",
+        "c-plane",
+        "c-bag",
+        "c-leaf",
+        "c-ticket",
+        "c-music",
+        "c-wifi",
+        "c-car",
+        "c-bed",
+        "c-doc",
+        "c-bug"
+      ],
+      "fallback": "Category initial letter in the glyph."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The action to take: Settle up, Save, desktop Add expense.",
+      "html": "<button class=\"ds-primary\">Settle up</button>",
+      "css": ":host{--bg:#f2f2f7;--card:#fff;--fill:#f2f2f7;--ink:#111114;--ink-2:#6b6b70;--ink-3:#737378;--sep:rgb(60 60 67/.16);--accent:#15803d;--accent-text:#127035;--accent-soft:#dcfce7;--on-accent:#fff;--seg:rgb(118 118 128/.12);--pa:#4f46e5;--pb:#d97706;--shadow:0 1px 2px rgb(0 0 0/.04),0 2px 8px rgb(0 0 0/.04);--ease:cubic-bezier(.22,1,.36,1);font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:var(--ink)} .ds-primary{border:0;border-radius:12px;padding:.75rem 1.125rem;font:600 1.0625rem/1.35 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;background:var(--accent);color:var(--on-accent);cursor:pointer;transition:transform .15s var(--ease),filter .15s}.ds-primary:hover{filter:brightness(1.06)}.ds-primary:active{transform:scale(.97)}.ds-primary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Neutral alternative action on fill grey.",
+      "html": "<button class=\"ds-secondary\">Cancel</button>",
+      "css": ":host{--bg:#f2f2f7;--card:#fff;--fill:#f2f2f7;--ink:#111114;--ink-2:#6b6b70;--ink-3:#737378;--sep:rgb(60 60 67/.16);--accent:#15803d;--accent-text:#127035;--accent-soft:#dcfce7;--on-accent:#fff;--seg:rgb(118 118 128/.12);--pa:#4f46e5;--pb:#d97706;--shadow:0 1px 2px rgb(0 0 0/.04),0 2px 8px rgb(0 0 0/.04);--ease:cubic-bezier(.22,1,.36,1);font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:var(--ink)} .ds-secondary{border:0;border-radius:12px;padding:.75rem 1.125rem;font:600 1.0625rem/1.35 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;background:var(--fill);color:var(--ink);cursor:pointer;transition:transform .15s var(--ease),filter .15s}.ds-secondary:hover{filter:brightness(1.06)}.ds-secondary:active{transform:scale(.97)}.ds-secondary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Balance Card",
+      "kind": "card",
+      "refersTo": "balance-card",
+      "description": "Signature: the one number, in you-language, with settle date and action.",
+      "html": "<div class=\"ds-bal\"><span class=\"ds-lbl\">Sam owes you</span><b class=\"ds-big\">$1,358.15</b><div class=\"ds-foot\"><span class=\"ds-when\">Settle up by Thu, Dec 31</span><button class=\"ds-btn\">Settle up</button></div></div>",
+      "css": ":host{--bg:#f2f2f7;--card:#fff;--fill:#f2f2f7;--ink:#111114;--ink-2:#6b6b70;--ink-3:#737378;--sep:rgb(60 60 67/.16);--accent:#15803d;--accent-text:#127035;--accent-soft:#dcfce7;--on-accent:#fff;--seg:rgb(118 118 128/.12);--pa:#4f46e5;--pb:#d97706;--shadow:0 1px 2px rgb(0 0 0/.04),0 2px 8px rgb(0 0 0/.04);--ease:cubic-bezier(.22,1,.36,1);font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:var(--ink)} .ds-bal{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:1.25rem 1.25rem 1.125rem;display:grid;gap:.25rem;max-width:30rem}.ds-lbl{color:var(--ink-2);font-size:.9375rem;font-weight:500}.ds-big{font-size:2.75rem;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--accent)}.ds-foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.75rem}.ds-when{color:var(--ink-2);font-size:.9375rem}.ds-btn{border:0;border-radius:12px;padding:.75rem 1.125rem;font:600 1.0625rem system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;background:var(--accent);color:var(--on-accent);cursor:pointer}.ds-btn:hover{filter:brightness(1.06)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "List Row with Glyph",
+      "kind": "card",
+      "refersTo": "row",
+      "description": "Grouped list row: person-tinted category glyph, title, caption, tabular amount, inset hairline.",
+      "html": "<div class=\"ds-rows\"><button class=\"ds-row\"><span class=\"ds-glyph\" style=\"--c:#4f46e5\"><svg class=\"ds-ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 4.5h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8l1.4-6.7H6.3M10 19.5h.01M17 19.5h.01\"/></svg></span><span class=\"ds-main\"><b>Groceries</b><small>You paid · Trader Joe's</small></span><span class=\"ds-amt\">$115.25</span></button><button class=\"ds-row\"><span class=\"ds-glyph\" style=\"--c:#d97706\"><svg class=\"ds-ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 3.5v17M4.5 3.5v4.5a2.5 2.5 0 0 0 5 0V3.5M17 20.5v-17c-2 1-3 3.5-3 7h3\"/></svg></span><span class=\"ds-main\"><b>Dining out</b><small>Sam paid</small></span><span class=\"ds-amt\">$88.87</span></button></div>",
+      "css": ":host{--bg:#f2f2f7;--card:#fff;--fill:#f2f2f7;--ink:#111114;--ink-2:#6b6b70;--ink-3:#737378;--sep:rgb(60 60 67/.16);--accent:#15803d;--accent-text:#127035;--accent-soft:#dcfce7;--on-accent:#fff;--seg:rgb(118 118 128/.12);--pa:#4f46e5;--pb:#d97706;--shadow:0 1px 2px rgb(0 0 0/.04),0 2px 8px rgb(0 0 0/.04);--ease:cubic-bezier(.22,1,.36,1);font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:var(--ink)} .ds-ic{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round} .ds-rows{background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;max-width:30rem}.ds-row{display:flex;align-items:center;gap:.75rem;width:100%;min-height:3.5rem;padding:.625rem 1rem;border:0;background:none;text-align:left;font:inherit;color:inherit;font-size:1.0625rem;cursor:pointer;transition:background .15s}.ds-row+.ds-row{background:linear-gradient(var(--sep),var(--sep)) 4rem 0/calc(100% - 4rem) 1px no-repeat}.ds-row:hover{background-color:color-mix(in srgb,var(--ink) 4%,transparent)}.ds-row:active{background-color:color-mix(in srgb,var(--ink) 8%,transparent)}.ds-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ds-glyph{width:2.25rem;height:2.25rem;border-radius:10px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--card));color:color-mix(in srgb,var(--c) 72%,var(--ink))}.ds-main{flex:1;min-width:0;display:grid}.ds-main b{font-weight:500}.ds-main small{color:var(--ink-2);font-size:.8125rem}.ds-amt{font-weight:500;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented-control",
+      "description": "Two-or-more-way switch, e.g. Mine / Sam's bills.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Mine</button><button role=\"tab\" aria-selected=\"false\">Sam's</button></div>",
+      "css": ":host{--bg:#f2f2f7;--card:#fff;--fill:#f2f2f7;--ink:#111114;--ink-2:#6b6b70;--ink-3:#737378;--sep:rgb(60 60 67/.16);--accent:#15803d;--accent-text:#127035;--accent-soft:#dcfce7;--on-accent:#fff;--seg:rgb(118 118 128/.12);--pa:#4f46e5;--pb:#d97706;--shadow:0 1px 2px rgb(0 0 0/.04),0 2px 8px rgb(0 0 0/.04);--ease:cubic-bezier(.22,1,.36,1);font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:var(--ink)} .ds-seg{display:flex;background:var(--seg);border-radius:9px;padding:2px;gap:2px;max-width:24rem}.ds-seg button{flex:1;border:0;background:none;border-radius:7px;padding:.375rem .75rem;font:500 .9375rem system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:var(--ink);cursor:pointer;transition:background .2s var(--ease),box-shadow .2s var(--ease)}.ds-seg button[aria-selected=true]{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgb(0 0 0/.12),0 0 0 .5px rgb(0 0 0/.04)}.ds-seg button:hover{background:color-mix(in srgb,var(--card) 50%,transparent)}.ds-seg button:active{opacity:.7}.ds-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Category Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Scrolling category picker in the add sheet; pressed chip turns green.",
+      "html": "<div class=\"ds-chips\"><button aria-pressed=\"true\">Groceries</button><button aria-pressed=\"false\">Dining out</button><button aria-pressed=\"false\">Gas</button></div>",
+      "css": ":host{--bg:#f2f2f7;--card:#fff;--fill:#f2f2f7;--ink:#111114;--ink-2:#6b6b70;--ink-3:#737378;--sep:rgb(60 60 67/.16);--accent:#15803d;--accent-text:#127035;--accent-soft:#dcfce7;--on-accent:#fff;--seg:rgb(118 118 128/.12);--pa:#4f46e5;--pb:#d97706;--shadow:0 1px 2px rgb(0 0 0/.04),0 2px 8px rgb(0 0 0/.04);--ease:cubic-bezier(.22,1,.36,1);font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:var(--ink)} .ds-chips{display:flex;gap:.5rem;padding:.5rem;background:var(--bg)}.ds-chips button{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:99px;padding:.4375rem .875rem;font:400 .9375rem system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:var(--ink);cursor:pointer}.ds-chips button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}.ds-chips button:hover{filter:brightness(.98)}.ds-chips button:active{transform:scale(.97)}.ds-chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Floating Add Button",
+      "kind": "button",
+      "refersTo": "fab",
+      "description": "Mobile-only round add button on Home, bottom-right above the tab bar.",
+      "html": "<button class=\"ds-fab\" aria-label=\"Add expense\"><svg class=\"ds-ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button>",
+      "css": ":host{--bg:#f2f2f7;--card:#fff;--fill:#f2f2f7;--ink:#111114;--ink-2:#6b6b70;--ink-3:#737378;--sep:rgb(60 60 67/.16);--accent:#15803d;--accent-text:#127035;--accent-soft:#dcfce7;--on-accent:#fff;--seg:rgb(118 118 128/.12);--pa:#4f46e5;--pb:#d97706;--shadow:0 1px 2px rgb(0 0 0/.04),0 2px 8px rgb(0 0 0/.04);--ease:cubic-bezier(.22,1,.36,1);font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:var(--ink)} .ds-fab{width:3.5rem;height:3.5rem;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgb(0 0 0/.2),0 2px 4px rgb(0 0 0/.12);transition:transform .25s var(--ease)}.ds-fab svg{width:1.75rem;height:1.75rem;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round}.ds-fab:hover{filter:brightness(1.06)}.ds-fab:active{transform:scale(.94)}.ds-fab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Mobile Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Translucent three-item bottom navigation; selected item in green text.",
+      "html": "<nav class=\"ds-tabs\"><button aria-selected=\"true\"><svg class=\"ds-ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z\"/></svg>Home</button><button aria-selected=\"false\"><svg class=\"ds-ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01\"/></svg>Activity</button><button aria-selected=\"false\"><svg class=\"ds-ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 20V12M10 20V5M15 20v-9M20 20v-5\"/></svg>Stats</button></nav>",
+      "css": ":host{--bg:#f2f2f7;--card:#fff;--fill:#f2f2f7;--ink:#111114;--ink-2:#6b6b70;--ink-3:#737378;--sep:rgb(60 60 67/.16);--accent:#15803d;--accent-text:#127035;--accent-soft:#dcfce7;--on-accent:#fff;--seg:rgb(118 118 128/.12);--pa:#4f46e5;--pb:#d97706;--shadow:0 1px 2px rgb(0 0 0/.04),0 2px 8px rgb(0 0 0/.04);--ease:cubic-bezier(.22,1,.36,1);font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:var(--ink)} .ds-ic{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round} .ds-tabs{display:flex;justify-content:space-around;max-width:24rem;background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding:.375rem 0}.ds-tabs button{flex:1;border:0;background:none;color:var(--ink-3);display:grid;justify-items:center;gap:.125rem;padding:.25rem;font:500 .6875rem system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;cursor:pointer}.ds-tabs .ds-ic{width:1.625rem;height:1.625rem}.ds-tabs button[aria-selected=true]{color:var(--accent-text)}.ds-tabs button:hover{color:var(--ink-2)}.ds-tabs button:active{opacity:.6}.ds-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}"
+    },
+    {
+      "name": "Form Row with Switch",
+      "kind": "input",
+      "refersTo": "form-row",
+      "description": "Inset form rows: label left, borderless right-aligned input, iOS-style switch.",
+      "html": "<div class=\"ds-form\"><label class=\"ds-frow\"><span>Note</span><input placeholder=\"Optional\"></label><label class=\"ds-frow ds-toggle\"><span>Varies each month</span><input type=\"checkbox\" role=\"switch\" checked></label></div>",
+      "css": ":host{--bg:#f2f2f7;--card:#fff;--fill:#f2f2f7;--ink:#111114;--ink-2:#6b6b70;--ink-3:#737378;--sep:rgb(60 60 67/.16);--accent:#15803d;--accent-text:#127035;--accent-soft:#dcfce7;--on-accent:#fff;--seg:rgb(118 118 128/.12);--pa:#4f46e5;--pb:#d97706;--shadow:0 1px 2px rgb(0 0 0/.04),0 2px 8px rgb(0 0 0/.04);--ease:cubic-bezier(.22,1,.36,1);font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:var(--ink)} .ds-form{background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;max-width:28rem;font-size:1.0625rem}.ds-frow{display:flex;align-items:center;gap:.75rem;min-height:2.875rem;padding:.375rem 1rem}.ds-frow+.ds-frow{background:linear-gradient(var(--sep),var(--sep)) 1rem 0/calc(100% - 1rem) 1px no-repeat}.ds-frow>span{flex:none;width:6.5rem}.ds-toggle{justify-content:space-between}.ds-toggle>span{width:auto}.ds-frow input:not([type=checkbox]){flex:1;min-width:0;border:0;background:none;outline:none;padding:.375rem 0;text-align:right;font:inherit;color:var(--ink)}.ds-frow input::placeholder{color:var(--ink-2)}.ds-frow:focus-within>span{color:var(--accent)}.ds-frow input[role=switch]{appearance:none;-webkit-appearance:none;width:3.125rem;height:1.875rem;border-radius:99px;background:var(--fill);position:relative;margin:0;flex:none;border:1px solid var(--sep);cursor:pointer;transition:background .2s var(--ease)}.ds-frow input[role=switch]::after{content:'';position:absolute;top:1px;left:1px;width:1.625rem;height:1.625rem;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgb(0 0 0/.2);transition:transform .2s var(--ease)}.ds-frow input[role=switch]:checked{background:var(--accent);border-color:var(--accent)}.ds-frow input[role=switch]:checked::after{transform:translateX(1.25rem)}.ds-frow input[role=switch]:hover{filter:brightness(.97)}.ds-frow input[role=switch]:active::after{width:1.875rem}.ds-frow input[role=switch]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Household Wallet",
+    "overview": "Gabi is the category standard played straight: a calm, native-feeling money app in the register of a phone's own wallet, scaled down to a household of two. It refuses novelty on purpose. The grouped grey ground, white inset cards, hairline separators and one system sans are the conventions people already trust with money, and Gabi spends no effort being different from them. Its personality comes from being theirs: two fixed person colours, their names in \"you\" language, and the one number that answers who owes whom.\n\nHierarchy is carried by size and weight, never by decoration. The balance figure is the largest type on any screen; everything else steps down through a short system-sans ramp with tabular figures wherever money appears. Colour is rationed: one green means \"money owed to you\" and \"do this\", indigo and amber mean the two people, red means destructive, and everything else is greys from the platform palette.\n\nIt rejects a cute look, a busy dashboard, and the cold banking feel. No illustrations, no gradients, no badges, no chart junk, no ornamental type.",
+    "keyCharacteristics": [
+      "Grouped grey ground with white (or near-black) inset cards and a 16px card radius.",
+      "One green for money owed to you and for primary actions; nothing else is green.",
+      "Each person is a fixed series colour (indigo, amber) used for avatars, tiles, glyph tints and chart columns.",
+      "System sans throughout, tabular figures on every amount.",
+      "One authored 1.75-stroke outline icon set, inlined as SVG symbols.",
+      "Hairline separators inset past the leading glyph, iOS list style.",
+      "Light and dark follow the system; dark is true black with lifted grey surfaces."
+    ],
+    "rules": [
+      {
+        "name": "The Green Means Yours Rule",
+        "body": "Green is reserved for money owed to you and for the one action to take. When you owe, the balance figure is ink, not red and not green. A green element that is neither money-in nor an action is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Person Rule",
+        "body": "Each person keeps one series colour everywhere (avatar, paid tile dot, row glyph tint, chart column), resolved by position in the people list, never by who is viewing. Person colours never carry meaning beyond \"whose\".",
+        "section": "colors"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "No uppercase labels, eyebrows or tracked-out small caps anywhere. Section heads are sentence-case titles.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tone Before Shadow Rule",
+        "body": "Depth is ground-to-card contrast. If a surface needs a heavier shadow to read, its tone is wrong.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the balance figure the largest type on screen (2.75rem/700) and the first card on Home.",
+      "**Do** use owed green (#15803d / #30d158) only for money owed to you and for the primary action.",
+      "**Do** colour anything person-specific with that person's fixed series colour (#4f46e5 / #d97706, dark #8b8cf8 / #fbbf24) and its on-colour.",
+      "**Do** set every amount in tabular numerals.",
+      "**Do** draw new icons in the existing 24px, 1.75-stroke, round-cap outline style and add them as `c-*` or `i-*` symbols.",
+      "**Do** size type in rem so Dynamic Type and browser text settings scale the layout.",
+      "**Do** use the shared ease (`cubic-bezier(.22, 1, .36, 1)`) for motion and let the reduced-motion block collapse it.",
+      "**Do** give every new surface a dark value, re-tuned, not inverted."
+    ],
+    "donts": [
+      "**Don't** colour a debt you owe red or green; it stays ink.",
+      "**Don't** add uppercase kickers, eyebrows or tracked small-caps labels.",
+      "**Don't** use emoji, filled or multi-colour icons, or an icon package.",
+      "**Don't** add web fonts, gradients, illustrations or decorative imagery.",
+      "**Don't** add a second accent colour or give the person colours semantic meaning.",
+      "**Don't** put heavy shadows on cards; in dark mode cards have no shadow.",
+      "**Don't** use green fill for anything that is not an action or money owed to you."
+    ]
+  }
+}
