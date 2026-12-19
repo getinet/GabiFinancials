@@ -1,21 +1,20 @@
 # GabiFi stack for Dockge (or any Docker Compose host).
+# Docker builds the app straight from GitHub, so there is nothing to clone.
+# The server needs git installed for this (most have it; otherwise `apt install git`).
 #
 # Setup, once:
-#   1. In Dockge, create a stack named "gabifi", paste this file, and Save (don't deploy yet).
-#   2. On the server, clone the code next to it:
-#        cd /opt/stacks/gabifi
-#        git clone https://github.com/getinet/GabiFinancials.git src
-#   3. Deploy in Dockge. A fresh, empty database is created in ./data.
-#   4. In the container's terminal in Dockge, set each person's password:
+#   1. In Dockge, create a stack named "gabifi", paste this file, set PEOPLE, and Deploy.
+#      A fresh, empty database is created in ./data.
+#   2. In the container's terminal in Dockge, set each person's password:
 #        python3 server.py set-password Alex
 #        python3 server.py set-password Sam
 #
-# Updating: `cd /opt/stacks/gabifi/src && git pull`, then click Update in Dockge.
-# pull_policy: build makes Update rebuild from ./src. Data in ./data is untouched.
+# Updating: click Update in Dockge. pull_policy: build makes it rebuild from the
+# latest code on GitHub. Data in ./data is untouched.
 
 services:
   gabifi:
-    build: ./src
+    build: https://github.com/getinet/GabiFinancials.git#main
     image: gabifi:local
     pull_policy: build
     container_name: gabifi
