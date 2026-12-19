@@ -14,6 +14,8 @@ Or on the home server with Docker:
 docker compose up -d --build      # data persists in ./data/household.db
 ```
 
+With [Dockge](https://github.com/louislam/dockge), use [deploy/dockge/compose.yaml](deploy/dockge/compose.yaml). The steps are in its comments.
+
 ## Settings (environment variables)
 
 | Var | Default | Meaning |
