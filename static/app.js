@@ -62,6 +62,17 @@ const catGlyph = (...labels) => {
   return esc(initial(labels.find(Boolean) || "?"));
 };
 
+// The big amount input is sized to what it holds, so "$0.00" stays centred.
+function fitAmount(input) {
+  // Measure the text with a hidden twin that shares the input's font, then size the input to it.
+  let twin = input.parentElement.querySelector(".amount-twin");
+  if (!twin) { twin = document.createElement("span"); twin.className = "amount-twin"; twin.setAttribute("aria-hidden", "true"); input.after(twin); }
+  twin.textContent = input.value || input.placeholder || "0";
+  input.style.width = `${Math.ceil(twin.getBoundingClientRect().width) + 3}px`;
+}
+const fitAmounts = (root = document) => $$(".amount-field input", root).forEach(fitAmount);
+document.addEventListener("input", (e) => { if (e.target.matches(".amount-field input")) fitAmount(e.target); });
+
 // ---------- API ----------
 async function api(method, path, body) {
   let res;
@@ -200,12 +211,14 @@ function renderMonthNav() {
   const ym = curMonth(), isNow = ym === thisMonth();
   $("#month-nav").innerHTML = `
     <button class="mn-step" data-n="-1" aria-label="Previous month">${icon("chev-left")}</button>
-    <label class="mn-label">
-      <span><b>${esc(monthName(ym))}</b>${isNow ? "<small>This month</small>" : ""}</span>
-      <input type="month" id="month-pick" value="${ym}" aria-label="Pick a month">
-    </label>
-    <button class="mn-step" data-n="1" aria-label="Next month">${icon("chev-right")}</button>
-    ${isNow ? "" : '<button class="text-btn mn-today">This month</button>'}`;
+    <div class="mn-center">
+      <label class="mn-label">
+        <b>${esc(monthName(ym))}</b>
+        <input type="month" id="month-pick" value="${ym}" aria-label="Pick a month">
+      </label>
+      ${isNow ? "<small>This month</small>" : '<button class="mn-today">This month</button>'}
+    </div>
+    <button class="mn-step" data-n="1" aria-label="Next month">${icon("chev-right")}</button>`;
   $$(".mn-step", $("#month-nav")).forEach((b) => (b.onclick = () => setViewMonth(shiftMonth(ym, +b.dataset.n))));
   const pick = $("#month-pick");
   pick.onchange = () => /^\d{4}-\d{2}$/.test(pick.value) && setViewMonth(pick.value);
@@ -288,6 +301,7 @@ function askAmount(bill) {
   const input = $("#dlg-amount-input");
   input.value = "";
   dlg.showModal();
+  fitAmounts(dlg);
   input.focus();
   return new Promise((resolve) => {
     f.onsubmit = (e) => { e.preventDefault(); dlg.close("ok"); };
@@ -445,6 +459,11 @@ function renderPayer() {
   $("#payer-name").textContent = payer === me ? `You (${me})` : payer;
 }
 
+function showExpenseMonth(f) {
+  const m = f.created_at.value.slice(0, 7);
+  $("[data-month]", f).textContent = m === thisMonth() ? `This month (${monthName(m)})` : monthName(m);
+}
+
 function openExpense(e) {
   const f = $("#expense-form");
   f.reset();
@@ -453,9 +472,20 @@ function openExpense(e) {
   f.category.value = e ? e.category : "";
   f.name.value = e ? e.name || "" : "";
   f.note.value = e ? e.note || "" : "";
-  f.created_at.value = e ? e.created_at : entryDate();
-  const em = f.created_at.value.slice(0, 7);
-  $("[data-month]", f).textContent = em === thisMonth() ? `This month (${monthName(em)})` : monthName(em);
+  // New expenses start in the current month and can move to any later month.
+  // An existing one can also stay in (or go back to) the month it was logged in.
+  f.created_at.value = e ? e.created_at : today();
+  const orig = f.created_at.value.slice(0, 7);
+  f.month.min = orig < thisMonth() ? orig : thisMonth();
+  f.month.value = orig;
+  f.month.onchange = () => {
+    const m = f.month.value;
+    if (!/^\d{4}-\d{2}$/.test(m) || m < f.month.min) { f.month.value = f.created_at.value.slice(0, 7); return; }
+    f.created_at.value = e && m === orig ? e.created_at : m === thisMonth() ? today() : m + "-01";
+    showExpenseMonth(f);
+  };
+  f.month.onclick = (ev) => { try { ev.preventDefault(); f.month.showPicker(); } catch {} };
+  showExpenseMonth(f);
   payer = e ? e.payer : me;
   renderPayer();
   renderCategories();
@@ -469,6 +499,7 @@ function openExpense(e) {
     toast("Expense deleted");
   };
   $("#dlg-expense").showModal();
+  fitAmounts($("#dlg-expense"));
   if (e) $("#expense-form-title").focus();
 }
 
@@ -538,6 +569,7 @@ function openSettle(o) {
     toast("Payment recorded");
   };
   dlg.showModal();
+  fitAmounts(dlg);
 }
 
 // ---------- bills editor ----------
