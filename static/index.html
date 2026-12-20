@@ -66,7 +66,7 @@
   <div class="shell">
     <nav class="nav" aria-label="Main">
       <div class="brand">Gabi<span class="fi">Fi</span></div>
-      <button class="add-desktop primary" data-action="add"><svg class="ic"><use href="#i-plus"/></svg>Add expense</button>
+      <button class="add-desktop primary" data-action="add"><svg class="ic"><use href="#i-plus"/></svg>Add Expense</button>
       <div class="tabs" role="tablist">
         <button role="tab" data-tab="home" aria-selected="true"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
         <button role="tab" data-tab="activity" aria-selected="false"><svg class="ic"><use href="#i-list"/></svg><span>Activity</span></button>
@@ -78,7 +78,7 @@
       <header class="top">
         <h1 id="page-title"><span class="title-m">Gabi<span class="fi">Fi</span></span><span class="title-d">Overview</span></h1>
         <span class="top-actions">
-          <button class="top-add" data-action="add" aria-label="Add expense"><svg class="ic"><use href="#i-plus"/></svg></button>
+          <button class="top-add" data-action="add" aria-label="Add Expense"><svg class="ic"><use href="#i-plus"/></svg></button>
           <button class="avatar" id="me-btn" aria-haspopup="true" aria-label="Account and appearance"></button>
         </span>
       </header>
@@ -93,25 +93,25 @@
             <div class="card balance" id="balance"></div>
             <div class="month-nav" id="month-nav"></div>
             <div class="tiles" id="month-stats"></div>
-            <button class="primary wide add-home" data-action="add"><svg class="ic"><use href="#i-plus"/></svg>Add expense</button>
+            <button class="primary wide add-home" data-action="add"><svg class="ic"><use href="#i-plus"/></svg>Add Expense</button>
             <div class="group">
               <div class="group-head">
-                <h2>Recurring bills</h2>
+                <h2>Recurring Bills</h2>
                 <button class="text-btn" id="edit-bills">Edit</button>
               </div>
               <div class="seg" id="bill-owner" role="tablist"></div>
               <div class="card rows" id="bills"></div>
             </div>
             <div class="group desktop-only">
-              <div class="group-head"><h2 id="home-cats-title">Where it went</h2><button class="text-btn" data-goto="stats">Stats</button></div>
+              <div class="group-head"><h2 id="home-cats-title">Where It Went</h2><button class="text-btn" data-goto="stats">Stats</button></div>
               <div class="card rows" id="home-cats"></div>
             </div>
           </div>
           <div class="col desktop-only">
             <div class="group">
               <div class="group-head">
-                <h2>Recent activity</h2>
-                <button class="text-btn" data-goto="activity">See all</button>
+                <h2>Recent Activity</h2>
+                <button class="text-btn" data-goto="activity">See All</button>
               </div>
               <div class="card rows" id="recent"></div>
             </div>
@@ -130,16 +130,16 @@
         <!-- STATS -->
         <section id="tab-stats" class="tab stats" hidden>
           <div class="group">
-            <h2>All time</h2>
+            <h2>All Time</h2>
             <div class="tiles four" id="alltime-stats"></div>
           </div>
           <div class="group">
-            <div class="group-head"><h2>Last 12 months</h2><div class="legend" id="legend"></div></div>
+            <div class="group-head"><h2>Last 12 Months</h2><div class="legend" id="legend"></div></div>
             <div class="card chart" id="by-month"></div>
           </div>
           <div class="group">
             <div class="group-head">
-              <h2>By category</h2>
+              <h2>By Category</h2>
               <div class="seg small" id="cat-range" role="tablist">
                 <button data-v="month" aria-selected="true">Month</button>
                 <button data-v="year" aria-selected="false">Year</button>
@@ -172,7 +172,7 @@
     <form id="expense-form" autocomplete="off">
       <div class="sheet-head">
         <button type="button" class="text-btn" data-close>Cancel</button>
-        <h3 id="expense-form-title" tabindex="-1">New expense</h3>
+        <h3 id="expense-form-title" tabindex="-1">New Expense</h3>
         <button type="submit" class="text-btn strong">Save</button>
       </div>
       <label class="amount-field">
@@ -182,11 +182,7 @@
       </label>
       <div class="card form-rows">
         <label class="frow"><span>Title</span><input name="name" list="titles" required placeholder="e.g. Concert tickets"></label>
-      </div>
-      <div class="field-group">
-        <span class="field-label">Category</span>
-        <div class="chips wrap" id="cat-chips" role="radiogroup" aria-label="Category"></div>
-        <input type="hidden" name="category">
+        <label class="frow"><span>Category</span><select name="category" required></select></label>
       </div>
       <div class="card form-rows">
         <div class="frow" id="payer-row"><span>Paid by</span><span class="frow-value" id="payer-name"></span></div>
@@ -194,7 +190,7 @@
         <label class="frow"><span>Note</span><input name="note" placeholder="Optional"></label>
       </div>
       <input type="hidden" name="id">
-      <button type="button" class="danger-btn" id="delete-expense" hidden>Delete expense</button>
+      <button type="button" class="danger-btn" id="delete-expense" hidden>Delete Expense</button>
     </form>
     <datalist id="titles"></datalist>
   </dialog>
@@ -236,7 +232,7 @@
     <form id="settle-form">
       <div class="sheet-head">
         <button type="button" class="text-btn" data-close>Cancel</button>
-        <h3 tabindex="-1" autofocus>Settle up</h3>
+        <h3 tabindex="-1" autofocus>Settle Up</h3>
         <button type="submit" class="text-btn strong">Record</button>
       </div>
       <p class="hint center" id="settle-desc"></p>
@@ -255,12 +251,12 @@
   <dialog id="dlg-bills" class="sheet tall">
     <div class="sheet-head">
       <span></span>
-      <h3 tabindex="-1" autofocus>Recurring bills</h3>
+      <h3 tabindex="-1" autofocus>Recurring Bills</h3>
       <button type="button" class="text-btn strong" data-close>Done</button>
     </div>
     <div class="card rows" id="bill-editor"></div>
     <form id="bill-form" autocomplete="off">
-      <h4 id="bill-form-title">Add a bill</h4>
+      <h4 id="bill-form-title">Add a Bill</h4>
       <input type="hidden" name="id">
       <div class="card form-rows">
         <label class="frow"><span>Name</span><input name="name" required placeholder="e.g. Electricity"></label>
@@ -272,9 +268,9 @@
       </div>
       <p class="hint" id="bill-auto-hint">Logged by itself on the 1st of each month, starting this month. Never ahead of time.</p>
       <div class="form-actions">
-        <button type="button" class="text-btn danger" id="bill-delete" hidden>Delete bill</button>
+        <button type="button" class="text-btn danger" id="bill-delete" hidden>Delete Bill</button>
         <button type="button" class="secondary" id="bill-cancel" hidden>Cancel</button>
-        <button type="submit" class="primary">Save bill</button>
+        <button type="submit" class="primary">Save Bill</button>
       </div>
     </form>
   </dialog>
@@ -290,7 +286,7 @@
         <label class="frow"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
       </div>
       <p class="err" id="login-err" role="alert"></p>
-      <button class="primary wide">Sign in</button>
+      <button class="primary wide">Sign In</button>
     </form>
   </dialog>
 
@@ -299,7 +295,7 @@
     <form id="password-form">
       <div class="sheet-head">
         <button type="button" class="text-btn" data-close>Cancel</button>
-        <h3 tabindex="-1" autofocus>Change password</h3>
+        <h3 tabindex="-1" autofocus>Change Password</h3>
         <button type="submit" class="text-btn strong">Save</button>
       </div>
       <input type="text" name="username" autocomplete="username" hidden>
@@ -317,7 +313,7 @@
     <form id="import-form">
       <div class="sheet-head">
         <button type="button" class="text-btn" data-close>Cancel</button>
-        <h3 tabindex="-1" autofocus>Import data</h3>
+        <h3 tabindex="-1" autofocus>Import Data</h3>
         <button type="submit" class="text-btn strong">Import</button>
       </div>
       <p class="import-lead">Replace everything in GabiFi with this file?</p>

@@ -278,15 +278,6 @@ dialog.sheet.tall > form { padding: 0; }
 .amount-field input::placeholder { color: var(--ink-2); opacity: 1; }
 .amount-field input::-webkit-outer-spin-button, .amount-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .amount-field input[type=number] { -moz-appearance: textfield; }
-.chips { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin: 0 -1rem; padding: 0 1rem; }
-.chips::-webkit-scrollbar { display: none; }
-.chips button {
-  flex: none; border: 0; background: var(--card); box-shadow: var(--shadow); border-radius: 99px; padding: .4375rem .875rem; font-size: .9375rem;
-}
-.field-group { display: grid; gap: .5rem; }
-.field-label { font-size: .8125rem; color: var(--ink-2); padding: 0 .25rem; }
-.chips.wrap { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
-.chips .chip-edit { background: none; box-shadow: none; border: 1.5px dashed var(--sep); color: var(--accent-text); font-weight: 500; }
 .quick-actions { display: flex; gap: .25rem; }
 .icon-btn { width: 2rem; height: 2rem; border: 0; border-radius: 8px; background: var(--fill); color: var(--ink-2); display: grid; place-items: center; }
 .icon-btn .ic { width: 1.125rem; height: 1.125rem; }
@@ -372,6 +363,23 @@ html.dark .toast { background: #3a3a3c; }
   .menu { top: 4.25rem; right: max(2rem, calc((100vw - 15rem - 68rem) / 2 + 2rem)); }
 }
 @keyframes pop-in { from { opacity: 0; transform: scale(.96); } }
+
+/* Entrance: blocks rise in turn with a little overshoot; header and tab bar slide in on load. */
+:root { --spring: cubic-bezier(.34, 1.4, .64, 1); }
+.tab.enter > *, .tab.enter > .col > *, .tab.enter #history > * {
+  animation: rise .6s var(--spring) backwards; animation-delay: calc(var(--i, 0) * 60ms);
+}
+.tab.enter .tiles > * { animation: tile-pop .55s var(--spring) backwards; animation-delay: calc(var(--i, 0) * 60ms + 120ms); }
+.tab.enter .tiles > :nth-child(2) { animation-delay: calc(var(--i, 0) * 60ms + 170ms); }
+.tab.enter .tiles > :nth-child(3) { animation-delay: calc(var(--i, 0) * 60ms + 220ms); }
+.tab.enter .tiles > :nth-child(4) { animation-delay: calc(var(--i, 0) * 60ms + 270ms); }
+html.booting .top h1 { animation: slide-in .6s var(--ease) backwards; }
+html.booting .top-actions > * { animation: tile-pop .5s var(--spring) backwards .15s; }
+html.booting .top-actions > :last-child { animation-delay: .22s; }
+html.booting .tabs { animation: rise .6s var(--ease) backwards .1s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+@keyframes tile-pop { from { opacity: 0; transform: scale(.85); } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(-10px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

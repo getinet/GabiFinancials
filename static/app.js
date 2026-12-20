@@ -184,6 +184,51 @@ function render() {
   renderStats();
 }
 
+// ---------- entrance animation ----------
+// The visible tab's blocks rise in one after another; on load the balance also counts up.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let counting = false, shown = 0, countRaf = 0, enterTimer = 0;
+function enter(tab = $(".tab:not([hidden])")) {
+  if (!tab || calm.matches) return;
+  const items = [...tab.children].flatMap((c) => (c.classList.contains("col") || c.id === "history" ? [...c.children] : [c]));
+  let i = 0, col = null;
+  for (const el of items) {
+    if (el.parentElement !== col) { col = el.parentElement; i = col.classList.contains("col") ? 0 : i; }
+    if (el.offsetParent === null) continue; // hidden (e.g. desktop-only on a phone)
+    el.style.setProperty("--i", Math.min(i++, 8));
+  }
+  clearTimeout(enterTimer);
+  tab.classList.remove("enter");
+  void tab.offsetWidth; // restart the animation
+  tab.classList.add("enter");
+  enterTimer = setTimeout(() => tab.classList.remove("enter"), 1400);
+}
+function intro() {
+  if (calm.matches) return;
+  const root = document.documentElement;
+  root.classList.add("booting");
+  setTimeout(() => root.classList.remove("booting"), 1400);
+  shown = 0;
+  enter();
+  countUp();
+}
+function countUp() {
+  if (calm.matches) return;
+  counting = true;
+  const start = performance.now(), from = shown;
+  cancelAnimationFrame(countRaf);
+  const step = (now) => {
+    const o = owes(balance(data.expenses, data.settlements));
+    const to = o ? o.amt : 0, t = Math.min((now - start) / 900, 1);
+    shown = Math.round(from + (to - from) * (1 - Math.pow(1 - t, 3)));
+    const big = $("#balance .big:not([style])");
+    if (big) big.textContent = fmt(shown);
+    if (t < 1) countRaf = requestAnimationFrame(step);
+    else counting = false;
+  };
+  countRaf = requestAnimationFrame(step);
+}
+
 function renderBalance() {
   const o = owes(balance(data.expenses, data.settlements));
   const el = $("#balance");
@@ -195,10 +240,10 @@ function renderBalance() {
   const label = o.creditor === me ? `${esc(o.debtor)} owes you` : o.debtor === me ? `You owe ${esc(o.creditor)}` : `${esc(o.debtor)} owes ${esc(o.creditor)}`;
   el.innerHTML = `
     <div class="label">${label}</div>
-    <div class="big ${o.creditor === me ? "owed" : ""}">${fmt(o.amt)}</div>
+    <div class="big ${o.creditor === me ? "owed" : ""}">${fmt(counting ? shown : o.amt)}</div>
     <div class="foot">
       <span class="when">Settle up by ${settleDate()}</span>
-      <button class="primary" id="settle-btn">Settle up</button>
+      <button class="primary" id="settle-btn">Settle Up</button>
     </div>`;
   $("#settle-btn").onclick = () => openSettle(o);
 }
@@ -218,7 +263,7 @@ function renderMonthNav() {
         <b>${esc(monthName(ym))}</b>
         <input type="month" id="month-pick" value="${ym}" aria-label="Pick a month">
       </label>
-      ${isNow ? "<small>This month</small>" : '<button class="mn-today">This month</button>'}
+      ${isNow ? "<small>This Month</small>" : '<button class="mn-today">This Month</button>'}
     </div>
     <button class="mn-step" data-n="1" aria-label="Next month">${icon("chev-right")}</button>`;
   $$(".mn-step", $("#month-nav")).forEach((b) => (b.onclick = () => setViewMonth(shiftMonth(ym, +b.dataset.n))));
@@ -257,7 +302,7 @@ function renderBills() {
   const box = $("#bills");
   if (!bills.length) {
     box.innerHTML = `<div class="empty"><span><b>No bills yet.</b> Add the ones ${billOwner === me ? "you pay" : esc(billOwner) + " pays"} every month, like rent or internet. Then logging one is a single tap.</span>
-      <button class="secondary" id="empty-add-bill">Add a bill</button></div>`;
+      <button class="secondary" id="empty-add-bill">Add a Bill</button></div>`;
     $("#empty-add-bill").onclick = openBills;
     return;
   }
@@ -353,7 +398,7 @@ function renderHistory() {
   const months = new Set([thisMonth(), curMonth(), ...data.expenses.map((e) => e.created_at.slice(0, 7)), ...data.settlements.map((s) => s.created_at.slice(0, 7))]);
   const cur = historyMonth === "all" ? "all" : historyMonth && months.has(historyMonth) ? historyMonth : thisMonth();
   sel.innerHTML = [...months].sort().reverse().map((m) => `<option value="${m}" ${m === cur ? "selected" : ""}>${monthName(m)}</option>`).join("")
-    + `<option value="all" ${cur === "all" ? "selected" : ""}>All time</option>`;
+    + `<option value="all" ${cur === "all" ? "selected" : ""}>All Time</option>`;
 
   const items = combined((x) => cur === "all" || x.created_at.startsWith(cur));
   const spent = sum(items.filter((x) => x.kind === "expense"));
@@ -433,29 +478,32 @@ function renderHomeCats() {
   const ym = curMonth();
   const totals = {};
   for (const e of data.expenses) if (e.created_at.startsWith(ym)) totals[e.category] = (totals[e.category] || 0) + e.amount_cents;
-  $("#home-cats-title").textContent = `Where ${asDate(ym).toLocaleDateString(undefined, { month: "long" })} went`;
+  $("#home-cats-title").textContent = `Where ${asDate(ym).toLocaleDateString(undefined, { month: "long" })} Went`;
   $("#home-cats").innerHTML = catRows(totals, 6);
 }
 
 $$("#cat-range button").forEach((b) => (b.onclick = () => { catRange = b.dataset.v; renderStats(); }));
 
 // ---------- expense sheet ----------
-function renderCategories() {
+const EDIT_CATS = "__edit__";
+function renderCategories(want = $("#expense-form").category.value) {
   // Title suggestions: names used before, most frequent first.
   const counts = {};
   for (const e of data.expenses) if (e.name) counts[e.name] = (counts[e.name] || 0) + 1;
   $("#titles").innerHTML = Object.keys(counts).sort((x, y) => counts[y] - counts[x]).map((c) => `<option value="${esc(c)}">`).join("");
-  // Category chips: the shared broad list; exactly one is picked.
-  const f = $("#expense-form");
+  // Category dropdown: the shared broad list, plus a last option that opens the editor.
+  const sel = $("#expense-form").category;
   const list = [...(data.categories || [])];
-  if (f.category.value && !list.includes(f.category.value)) list.push(f.category.value);
-  $("#cat-chips").innerHTML = list.map((c) => `<button type="button" role="radio" aria-checked="${c === f.category.value}" aria-pressed="${c === f.category.value}" data-c="${esc(c)}">${esc(c)}</button>`).join("")
-    + `<button type="button" class="chip-edit" id="edit-quick">Edit</button>`;
-  $("#edit-quick").onclick = openQuick;
-  $$("#cat-chips button[data-c]").forEach((b) => (b.onclick = () => {
-    f.category.value = b.dataset.c;
-    $$("#cat-chips button[data-c]").forEach((x) => { x.setAttribute("aria-pressed", x === b); x.setAttribute("aria-checked", x === b); });
-  }));
+  if (want && !list.includes(want)) list.push(want);
+  sel.innerHTML = `<option value="" disabled${want ? "" : " selected"}>Choose</option>`
+    + list.map((c) => `<option value="${esc(c)}"${c === want ? " selected" : ""}>${esc(c)}</option>`).join("")
+    + `<option value="${EDIT_CATS}">Edit Categories…</option>`;
+  sel.dataset.prev = want;
+  sel.onchange = () => {
+    if (sel.value !== EDIT_CATS) { sel.dataset.prev = sel.value; return; }
+    sel.value = sel.dataset.prev;
+    openQuick();
+  };
 }
 
 // Paid by is always the person using the app; editing shows the original payer without changing it.
@@ -474,7 +522,6 @@ function openExpense(e) {
   f.reset();
   f.id.value = e ? e.id : "";
   f.amount.value = e ? toDollars(e.amount_cents) : "";
-  f.category.value = e ? e.category : "";
   f.name.value = e ? e.name || "" : "";
   f.note.value = e ? e.note || "" : "";
   // New expenses start in the current month and can move to any later month.
@@ -493,8 +540,8 @@ function openExpense(e) {
   showExpenseMonth(f);
   payer = e ? e.payer : me;
   renderPayer();
-  renderCategories();
-  $("#expense-form-title").textContent = e ? "Edit expense" : "New expense";
+  renderCategories(e ? e.category : "");
+  $("#expense-form-title").textContent = e ? "Edit Expense" : "New Expense";
   const del = $("#delete-expense");
   del.hidden = !e;
   del.onclick = async () => {
@@ -512,7 +559,7 @@ function openExpense(e) {
 $("#expense-form").onsubmit = async (ev) => {
   ev.preventDefault();
   const f = ev.target;
-  if (!f.category.value) { toast("Pick a category"); $("#cat-chips button")?.focus(); return; }
+  if (!f.category.value) { toast("Pick a category"); f.category.focus(); return; }
   const body = { payer, amount_cents: toCents(f.amount.value), name: f.name.value.trim(), category: f.category.value, note: f.note.value.trim(), created_at: f.created_at.value };
   const id = f.id.value;
   await api(id ? "PUT" : "POST", id ? "expenses/" + id : "expenses", body);
@@ -628,7 +675,7 @@ function fillBillForm(bill) {
   f.amount.placeholder = f.variable.checked ? "Asked each month" : "0";
   f.auto.checked = bill ? !!bill.auto : false;
   syncAuto(f);
-  $("#bill-form-title").textContent = bill ? `Editing ${bill.name}` : "Add a bill";
+  $("#bill-form-title").textContent = bill ? `Editing ${bill.name}` : "Add a Bill";
   $("#bill-cancel").hidden = !bill;
   const del = $("#bill-delete");
   del.hidden = !bill;
@@ -687,11 +734,11 @@ function renderMenu() {
     </div>
     <div class="menu-sep"></div>
     <div class="menu-label">Data</div>
-    <a class="menu-item" href="/api/export" download data-act="export">Download data</a>
-    <button class="menu-item" data-act="import">Import data…</button>
+    <a class="menu-item" href="/api/export" download data-act="export">Download Data</a>
+    <button class="menu-item" data-act="import">Import Data…</button>
     <div class="menu-sep"></div>
-    <button class="menu-item" data-act="password">Change password</button>
-    <button class="menu-item danger" data-act="signout">Sign out</button>`;
+    <button class="menu-item" data-act="password">Change Password</button>
+    <button class="menu-item danger" data-act="signout">Sign Out</button>`;
   $$("[data-theme]", menu).forEach((b) => (b.onclick = () => { localStorage.setItem("gabi:theme", b.dataset.theme); applyTheme(); renderMenu(); }));
   $("[data-act=password]", menu).onclick = () => { menu.hidePopover(); openPassword(); };
   $("[data-act=export]", menu).onclick = () => menu.hidePopover();
@@ -768,6 +815,7 @@ function showTab(name) {
   $(".title-m").innerHTML = name === "home" ? 'Gabi<span class="fi">Fi</span>' : titles[name][0];
   $(".title-d").textContent = titles[name][1];
   window.scrollTo(0, 0);
+  enter();
 }
 
 $$(".tabs button").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
@@ -799,6 +847,9 @@ async function showLogin() {
   const dlg = $("#dlg-login");
   let s = { people: data.people, ready: data.people };
   try { s = await (await fetch("/api/session", { credentials: "same-origin" })).json(); } catch { /* offline: use cached names */ }
+  // ?user=Name pre-selects that person (any case); the password is still required.
+  const qsUser = (new URLSearchParams(location.search).get("user") || "").toLowerCase();
+  loginWho = s.people.find((p) => p.toLowerCase() === qsUser) || loginWho;
   if (!s.people.includes(loginWho)) loginWho = s.people[0];
   const seg = $("#login-who");
   seg.innerHTML = s.people.map((p) => `<button type="button" role="radio" data-p="${esc(p)}" aria-checked="${p === loginWho}" aria-selected="${p === loginWho}">${esc(p)}</button>`).join("");
@@ -822,7 +873,8 @@ $("#login-form").onsubmit = async (ev) => {
   localStorage.setItem("gabi:lastUser", loginWho);
   f.reset();
   $("#dlg-login").close();
-  load();
+  await load();
+  intro();
 };
 
 // ---------- boot ----------
@@ -833,7 +885,8 @@ async function load() {
 if (me) setMe(me);
 else document.body.classList.add("signed-out");
 render();
-load();
+if (me) { intro(); load(); }
+else load().then(() => me && intro()); // first visit on this device: nothing cached yet
 document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && load());
 window.addEventListener("online", load);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
