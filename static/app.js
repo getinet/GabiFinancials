@@ -13,10 +13,12 @@ let justLogged = null;   // bill id to animate
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const money = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" });
+// Whole dollars everywhere. Money is still stored as integer cents, but amounts are entered and shown rounded.
+const money = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 0 });
 const fmt = (c) => money.format(Math.round(c) / 100);
 const fmtShort = (c) => "$" + Math.round(c / 100).toLocaleString();
-const toCents = (v) => Math.round(parseFloat(v) * 100);
+const toCents = (v) => Math.round(parseFloat(v)) * 100;
+const toDollars = (c) => String(Math.round(c / 100));
 const pad = (n) => String(n).padStart(2, "0");
 const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 // Test clock: on a TEST_MODE server, ?date=YYYY-MM-DD pretends today is that day (?date= clears it).
@@ -62,7 +64,7 @@ const catGlyph = (...labels) => {
   return esc(initial(labels.find(Boolean) || "?"));
 };
 
-// The big amount input is sized to what it holds, so "$0.00" stays centred.
+// The big amount input is sized to what it holds, so "$0" stays centred.
 function fitAmount(input) {
   // Measure the text with a hidden twin that shares the input's font, then size the input to it.
   let twin = input.parentElement.querySelector(".amount-twin");
@@ -79,7 +81,7 @@ async function api(method, path, body) {
   try {
     res = await fetch("/api/" + path, {
       method,
-      headers: body ? { "Content-Type": "application/json" } : {},
+      headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...(testDate() ? { "X-Test-Date": testDate() } : {}) },
       body: body ? JSON.stringify(body) : undefined,
       credentials: "same-origin",
     });
@@ -136,7 +138,7 @@ function balance(expenses, settlements = []) {
 
 function owes(net) {
   const [a, b] = data.people;
-  if (Math.abs(net) < 1) return null;
+  if (Math.abs(net) < 50) return null; // under 50 cents rounds to $0, so call it square
   return net > 0 ? { debtor: b, creditor: a, amt: net } : { debtor: a, creditor: b, amt: -net };
 }
 
@@ -265,7 +267,10 @@ function renderBills() {
     const hit = billAdded(x);
     const amt = x.variable || !x.amount_cents ? "Varies" : fmt(x.amount_cents);
     const mine = x.owner === me;
-    const sub = hit ? `Logged · ${fmt(hit.amount_cents)}` : mine ? `Tap to log for ${asDate(ym).toLocaleDateString(undefined, { month: "long" })}` : `Not logged yet · ${esc(x.owner)} logs this`;
+    const mon = asDate(ym).toLocaleDateString(undefined, { month: "long" });
+    const sub = hit ? `${x.auto ? "Added automatically" : "Logged"} · ${fmt(hit.amount_cents)}`
+      : x.auto && ym > thisMonth() ? `Adds automatically on ${mon} 1`
+      : mine ? `Tap to log for ${mon}` : `Not logged yet · ${esc(x.owner)} logs this`;
     return `<button class="row bill ${hit ? "done" : ""} ${mine ? "" : "theirs"} ${justLogged === x.id ? "just" : ""}" data-id="${x.id}" ${hit || !mine ? 'aria-disabled="true"' : ""}>
       <span class="glyph" style="--c:${colorOf(x.owner)}">${catGlyph(x.name, x.category)}</span>
       <span class="row-main"><b>${esc(x.name)}</b><small>${sub}</small></span>
@@ -468,7 +473,7 @@ function openExpense(e) {
   const f = $("#expense-form");
   f.reset();
   f.id.value = e ? e.id : "";
-  f.amount.value = e ? (e.amount_cents / 100).toFixed(2) : "";
+  f.amount.value = e ? toDollars(e.amount_cents) : "";
   f.category.value = e ? e.category : "";
   f.name.value = e ? e.name || "" : "";
   f.note.value = e ? e.note || "" : "";
@@ -559,7 +564,7 @@ function openSettle(o) {
   f.reset();
   const from = o.debtor === me ? "You" : o.debtor, to = o.creditor === me ? "you" : o.creditor;
   $("#settle-desc").textContent = `${from} paid ${to}`;
-  f.amount.value = (Math.round(o.amt) / 100).toFixed(2);
+  f.amount.value = toDollars(o.amt);
   f.created_at.value = today();
   $("[data-month]", f).textContent = `This month (${monthName(thisMonth())})`;
   f.onsubmit = async (ev) => {
@@ -580,7 +585,7 @@ function renderBillEditor() {
   box.innerHTML = data.bills.length ? data.bills.map((x) => `
     <button class="row" data-id="${x.id}">
       <span class="glyph" style="--c:${colorOf(x.owner)}">${catGlyph(x.name)}</span>
-      <span class="row-main"><b>${esc(x.name)}</b><small>${esc(x.owner)} · ${esc(x.category || "Other")} · ${x.variable ? "varies" : fmt(x.amount_cents || 0)}</small></span>
+      <span class="row-main"><b>${esc(x.name)}</b><small>${esc(x.owner)} · ${esc(x.category || "Other")} · ${x.variable ? "varies" : fmt(x.amount_cents || 0)}${x.auto ? " · auto" : ""}</small></span>
       ${icon("chev", "ic chev")}
     </button>`).join("") : `<div class="empty">No recurring bills yet. Add one below.</div>`;
   $$(".row[data-id]", box).forEach((r) => (r.onclick = () => {
@@ -597,6 +602,16 @@ function renderBillOwner(owner) {
   $$("#bill-owner-seg button").forEach((b) => (b.onclick = () => renderBillOwner(b.dataset.p)));
 }
 
+// Auto-add needs a fixed amount, so it is off and disabled while the amount changes monthly.
+function syncAuto(f) {
+  const can = !f.variable.checked;
+  f.auto.disabled = !can;
+  if (!can) f.auto.checked = false;
+  $("#bill-auto-hint").textContent = can
+    ? "Logged by itself on the 1st of each month, starting this month. Never ahead of time."
+    : "Bills that change monthly can't be added automatically, because the amount is asked each time.";
+}
+
 function fillBillForm(bill) {
   const f = $("#bill-form");
   f.reset();
@@ -608,9 +623,11 @@ function fillBillForm(bill) {
   f.category.value = bill ? bill.category || "Other" : "";
   renderBillOwner(bill ? bill.owner : billOwner || me);
   f.variable.checked = bill ? !!bill.variable : false;
-  f.amount.value = bill && bill.amount_cents != null && !bill.variable ? (bill.amount_cents / 100).toFixed(2) : "";
+  f.amount.value = bill && bill.amount_cents != null && !bill.variable ? toDollars(bill.amount_cents) : "";
   f.amount.disabled = f.variable.checked;
-  f.amount.placeholder = f.variable.checked ? "Asked each month" : "0.00";
+  f.amount.placeholder = f.variable.checked ? "Asked each month" : "0";
+  f.auto.checked = bill ? !!bill.auto : false;
+  syncAuto(f);
   $("#bill-form-title").textContent = bill ? `Editing ${bill.name}` : "Add a bill";
   $("#bill-cancel").hidden = !bill;
   const del = $("#bill-delete");
@@ -626,15 +643,18 @@ function fillBillForm(bill) {
 $("#bill-form").variable.onchange = (e) => {
   const amt = $("#bill-form").amount;
   amt.disabled = e.target.checked;
-  amt.placeholder = e.target.checked ? "Asked each month" : "0.00";
+  amt.placeholder = e.target.checked ? "Asked each month" : "0";
   if (e.target.checked) amt.value = "";
+  syncAuto($("#bill-form"));
 };
 $("#bill-cancel").onclick = () => fillBillForm(null);
 $("#bill-form").onsubmit = async (ev) => {
   ev.preventDefault();
   const f = ev.target;
   const variable = f.variable.checked;
-  const body = { name: f.name.value.trim(), owner: f.owner.value, category: f.category.value, variable, amount_cents: variable ? null : toCents(f.amount.value || "0") };
+  const amount = variable ? null : toCents(f.amount.value || "0");
+  if (f.auto.checked && !amount) { toast("Add an amount to log this automatically."); return; }
+  const body = { name: f.name.value.trim(), owner: f.owner.value, category: f.category.value, variable, auto: f.auto.checked, amount_cents: amount };
   await api(f.id.value ? "PUT" : "POST", f.id.value ? "bills/" + f.id.value : "bills", body);
   fillBillForm(null);
   renderBillEditor();

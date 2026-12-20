@@ -19,12 +19,13 @@ Goal: keep it lightweight. The server uses only the Python standard library, and
 
 ## Data rules
 
-- Money is always integer cents.
+- Money is always integer cents in the DB and API. The UI works in whole dollars: amounts are typed as dollars and rounded (`toCents`), every figure is shown without cents (`fmt`), and a balance under 50 cents counts as square.
 - Dates are `YYYY-MM-DD` strings in the browser's local time.
 - `recurring_bills.variable = 1` means the amount is asked for on tap, and `amount_cents` is NULL. A fixed bill with amount 0 is also asked for on tap.
+- `recurring_bills.auto = 1` (fixed, non-zero amounts only) logs the bill by itself. `auto_add()` runs inside `state()`: for each month from `auto_since` (set when auto is switched on) through the current month, it claims the month in `auto_log` and adds the expense, dated the 1st, unless one already exists. The log means a deleted auto entry never comes back. The current month comes from the server clock, or from the client's `X-Test-Date` header on a `TEST_MODE` server.
 - Expenses have a `name` (the title, e.g. "Spotify") and a broad `category` taken from the shared `categories` table (House, Utilities, Kids, Medical, Food, Entertainment, Shopping, Car, Personal, Other). Users can edit the list in the app with `PUT /api/categories`; it can never be empty. Recurring bills carry a `category` too.
 - A bill shows as "logged" this month if an expense exists in the current month with `payer == owner` and `name == bill name`.
-- Paid by is always the person using the app (the avatar switcher), and new entries are dated today. Home has a month switcher (`viewMonth`) that goes to any month, past or future. A bill tapped while viewing another month is dated the 1st of that month. The expense sheet's Month row starts on the current month and can move to any later month (an existing expense can also keep its own month); a month other than the current one is stored as its 1st. The app never creates entries by itself (no prepopulating). The UI shows only the month, because the day doesn't matter.
+- Paid by is always the person using the app (the avatar switcher), and new entries are dated today. Home has a month switcher (`viewMonth`) that goes to any month, past or future. A bill tapped while viewing another month is dated the 1st of that month. The expense sheet's Month row starts on the current month and can move to any later month (an existing expense can also keep its own month); a month other than the current one is stored as its 1st. The app never creates entries by itself, except bills the user switched to auto (see below), and never for a future month. The UI shows only the month, because the day doesn't matter.
 - Older databases are upgraded in `get_db()`: the old item-name `category` moves to `name`, and `LEGACY_CATEGORY` assigns the broad category.
 - Balance: `net = paidA - total/2 + (A→B payments) - (B→A payments)`. Positive means B owes A. The settle-up date is the last day of the current month.
 

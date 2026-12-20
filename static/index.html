@@ -178,7 +178,7 @@
       <label class="amount-field">
         <span class="sr">Amount</span>
         <span class="cur">$</span>
-        <input name="amount" type="number" inputmode="decimal" step="0.01" min="0.01" required placeholder="0.00" autofocus>
+        <input name="amount" type="number" inputmode="numeric" step="any" min="1" required placeholder="0" autofocus>
       </label>
       <div class="card form-rows">
         <label class="frow"><span>Title</span><input name="name" list="titles" required placeholder="e.g. Concert tickets"></label>
@@ -225,7 +225,7 @@
       </div>
       <label class="amount-field">
         <span class="sr">Amount</span><span class="cur">$</span>
-        <input id="dlg-amount-input" type="number" inputmode="decimal" step="0.01" min="0.01" required placeholder="0.00">
+        <input id="dlg-amount-input" type="number" inputmode="numeric" step="any" min="1" required placeholder="0">
       </label>
       <p class="hint" id="dlg-amount-hint"></p>
     </form>
@@ -242,7 +242,7 @@
       <p class="hint center" id="settle-desc"></p>
       <label class="amount-field">
         <span class="sr">Amount</span><span class="cur">$</span>
-        <input name="amount" type="number" inputmode="decimal" step="0.01" min="0.01" required>
+        <input name="amount" type="number" inputmode="numeric" step="any" min="1" required>
       </label>
       <div class="card form-rows">
         <div class="frow"><span>Month</span><span class="frow-value" data-month></span></div><input type="hidden" name="created_at">
@@ -266,9 +266,11 @@
         <label class="frow"><span>Name</span><input name="name" required placeholder="e.g. Electricity"></label>
         <div class="frow"><span>Paid by</span><div class="seg small" id="bill-owner-seg"></div><input type="hidden" name="owner"></div>
         <label class="frow"><span>Category</span><select name="category" required></select></label>
-        <label class="frow"><span>Amount</span><input name="amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00"></label>
+        <label class="frow"><span>Amount</span><input name="amount" type="number" inputmode="numeric" step="any" min="0" placeholder="0"></label>
         <label class="frow toggle"><span>Changes monthly</span><input type="checkbox" name="variable" role="switch"></label>
+        <label class="frow toggle"><span>Add automatically each month</span><input type="checkbox" name="auto" role="switch"></label>
       </div>
+      <p class="hint" id="bill-auto-hint">Logged by itself on the 1st of each month, starting this month. Never ahead of time.</p>
       <div class="form-actions">
         <button type="button" class="text-btn danger" id="bill-delete" hidden>Delete bill</button>
         <button type="button" class="secondary" id="bill-cancel" hidden>Cancel</button>

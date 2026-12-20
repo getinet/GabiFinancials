@@ -122,6 +122,13 @@ def get_db():
         conn.execute(f"ALTER TABLE recurring_bills ADD COLUMN owner TEXT NOT NULL DEFAULT '{PEOPLE[0]}'")
     if "variable" not in cols:
         conn.execute("ALTER TABLE recurring_bills ADD COLUMN variable INTEGER NOT NULL DEFAULT 0")
+    # auto = 1: the bill is logged by itself once a month, from auto_since (YYYY-MM) up to the current month.
+    if "auto" not in cols:
+        conn.execute("ALTER TABLE recurring_bills ADD COLUMN auto INTEGER NOT NULL DEFAULT 0")
+    if "auto_since" not in cols:
+        conn.execute("ALTER TABLE recurring_bills ADD COLUMN auto_since TEXT")
+    # One row per bill and month that auto-add has handled, so a deleted auto entry never comes back.
+    conn.execute("CREATE TABLE IF NOT EXISTS auto_log (bill_id INTEGER NOT NULL, month TEXT NOT NULL, PRIMARY KEY (bill_id, month))")
     conn.commit()
     return conn
 
@@ -163,7 +170,38 @@ def rows(cur):
     return [dict(r) for r in cur]
 
 
-def state(conn, me):
+def next_month(ym):
+    y, m = map(int, ym.split("-"))
+    return f"{y + m // 12}-{m % 12 + 1:02d}"
+
+
+def auto_add(conn, month):
+    """Log every auto bill for each month from its auto_since through `month` that isn't handled yet.
+
+    Never looks past `month` (the current month), so nothing is entered ahead of time.
+    """
+    bills = conn.execute("SELECT rowid AS id, owner, name, category, amount_cents, auto_since FROM recurring_bills "
+                         "WHERE auto = 1 AND variable = 0 AND amount_cents > 0 AND auto_since IS NOT NULL").fetchall()
+    changed = False
+    for b in bills:
+        m, guard = b["auto_since"], 0
+        while m <= month and guard < 240:
+            guard += 1
+            # Claim the month first: if two requests race, only the one that inserts the log row adds the expense.
+            if conn.execute("INSERT OR IGNORE INTO auto_log (bill_id, month) VALUES (?,?)", (b["id"], m)).rowcount:
+                changed = True
+                logged = conn.execute("SELECT 1 FROM expenses WHERE payer=? AND name=? AND created_at LIKE ?",
+                                      (b["owner"], b["name"], m + "-%")).fetchone()
+                if not logged:
+                    conn.execute("INSERT INTO expenses (payer, amount_cents, category, name, note, created_at) VALUES (?,?,?,?,?,?)",
+                                 (b["owner"], b["amount_cents"], b["category"], b["name"], "", m + "-01"))
+            m = next_month(m)
+    if changed:
+        conn.commit()
+
+
+def state(conn, me, month=None):
+    auto_add(conn, month or time.strftime("%Y-%m"))
     return {
         "people": PEOPLE,
         "me": me,
@@ -172,7 +210,7 @@ def state(conn, me):
             "SELECT rowid AS id, payer, amount_cents, category, name, note, created_at "
             "FROM expenses ORDER BY created_at DESC, rowid DESC")),
         "bills": rows(conn.execute(
-            "SELECT rowid AS id, owner, name, category, amount_cents, variable "
+            "SELECT rowid AS id, owner, name, category, amount_cents, variable, auto "
             "FROM recurring_bills ORDER BY owner, name COLLATE NOCASE")),
         "categories": [r["name"] for r in conn.execute("SELECT name FROM categories ORDER BY position")],
         "settlements": rows(conn.execute(
@@ -189,7 +227,8 @@ def expense_fields(b):
 def bill_fields(b):
     variable = 1 if b.get("variable") else 0
     amount = None if variable else cents(b.get("amount_cents"))
-    return person(b.get("owner")), text(b.get("name")), text(b.get("category"), max_len=60), amount, variable
+    auto = 1 if b.get("auto") and not variable and amount else 0  # only a fixed, non-zero amount can be added automatically
+    return person(b.get("owner")), text(b.get("name")), text(b.get("category"), max_len=60), amount, variable, auto
 
 
 def settlement_fields(b):
@@ -203,8 +242,11 @@ ROUTES = {
     # (method, collection): (sql, field-parser)
     ("POST", "expenses"): ("INSERT INTO expenses (payer, amount_cents, category, name, note, created_at) VALUES (?,?,?,?,?,?)", expense_fields),
     ("PUT", "expenses"): ("UPDATE expenses SET payer=?, amount_cents=?, category=?, name=?, note=?, created_at=? WHERE rowid=?", expense_fields),
-    ("POST", "bills"): ("INSERT INTO recurring_bills (owner, name, category, amount_cents, variable) VALUES (?,?,?,?,?)", bill_fields),
-    ("PUT", "bills"): ("UPDATE recurring_bills SET owner=?, name=?, category=?, amount_cents=?, variable=? WHERE rowid=?", bill_fields),
+    # Bills take two extra values, (auto, current month), so auto_since starts when auto is switched on.
+    ("POST", "bills"): ("INSERT INTO recurring_bills (owner, name, category, amount_cents, variable, auto, auto_since) "
+                        "VALUES (?,?,?,?,?,?, CASE WHEN ? THEN ? END)", bill_fields),
+    ("PUT", "bills"): ("UPDATE recurring_bills SET owner=?, name=?, category=?, amount_cents=?, variable=?, auto=?, "
+                       "auto_since=CASE WHEN ? THEN COALESCE(auto_since, ?) END WHERE rowid=?", bill_fields),
     ("POST", "settlements"): ("INSERT INTO settlements (from_person, to_person, amount_cents, note, created_at) VALUES (?,?,?,?,?)", settlement_fields),
     ("PUT", "settlements"): ("UPDATE settlements SET from_person=?, to_person=?, amount_cents=?, note=?, created_at=? WHERE rowid=?", settlement_fields),
 }
@@ -217,7 +259,7 @@ TABLES = {"expenses": "expenses", "bills": "recurring_bills", "settlements": "se
 EXPORT_FORMAT = 1
 EXPORT_COLS = {
     "expenses": ("expenses", ("payer", "amount_cents", "category", "name", "note", "created_at"), expense_fields),
-    "bills": ("recurring_bills", ("owner", "name", "category", "amount_cents", "variable"), bill_fields),
+    "bills": ("recurring_bills", ("owner", "name", "category", "amount_cents", "variable", "auto"), bill_fields),
     "settlements": ("settlements", ("from_person", "to_person", "amount_cents", "note", "created_at"), settlement_fields),
 }
 
@@ -230,7 +272,7 @@ def export_data(conn):
     return out
 
 
-def import_data(conn, b):
+def import_data(conn, b, month):
     if b.get("app") != "GabiFi" or b.get("format") != EXPORT_FORMAT:
         raise BadRequest("That isn't a GabiFi data file.")
     names = b.get("people")
@@ -264,6 +306,8 @@ def import_data(conn, b):
         for key, (table, cols, _) in EXPORT_COLS.items():
             conn.execute(f"DELETE FROM {table}")
             conn.executemany(f"INSERT INTO {table} ({', '.join(cols)}) VALUES ({','.join('?' * len(cols))})", parsed[key])
+        conn.execute("DELETE FROM auto_log")
+        conn.execute("UPDATE recurring_bills SET auto_since=? WHERE auto=1", (month,))
 
 
 # ---------- auth: one password per person ----------
@@ -411,6 +455,8 @@ class Handler(BaseHTTPRequestHandler):
                     ready = {r["name"] for r in conn.execute("SELECT name FROM users")}
                     return self.send(200, {"me": self.session_user(conn), "people": PEOPLE, "ready": [p for p in PEOPLE if p in ready]})
                 self.user = self.session_user(conn)
+                test_day = self.headers.get("X-Test-Date", "")
+                self.month = test_day[:7] if TEST_MODE and DATE_RE.match(test_day) else time.strftime("%Y-%m")
                 if not self.user:
                     return self.send(401, {"error": "sign in required"})
                 if parts == ["password"] and method == "POST":
@@ -421,7 +467,7 @@ class Handler(BaseHTTPRequestHandler):
                     cookie = f"{COOKIE}={make_token(conn, self.user)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000"
                     return self.send(200, {"ok": True}, headers={"Set-Cookie": cookie})
                 if parts == ["state"] and method == "GET":
-                    return self.send(200, state(conn, self.user), headers={"Cache-Control": "no-store"})
+                    return self.send(200, state(conn, self.user, self.month), headers={"Cache-Control": "no-store"})
                 if parts == ["categories"] and method == "PUT":
                     # Replace the shared, ordered list of broad categories.
                     names = self.body().get("names")
@@ -433,7 +479,7 @@ class Handler(BaseHTTPRequestHandler):
                     conn.execute("DELETE FROM categories")
                     conn.executemany("INSERT INTO categories (name, position) VALUES (?,?)", [(n, i) for i, n in enumerate(clean)])
                     conn.commit()
-                    return self.send(200, state(conn, self.user), headers={"Cache-Control": "no-store"})
+                    return self.send(200, state(conn, self.user, self.month), headers={"Cache-Control": "no-store"})
                 if parts == ["backup"] and method == "GET":
                     return self.backup(conn)
                 if parts == ["export"] and method == "GET":
@@ -441,8 +487,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(200, json.dumps(export_data(conn), indent=1), headers={
                         "Content-Disposition": f'attachment; filename="{name}"', "Cache-Control": "no-store"})
                 if parts == ["import"] and method == "POST":
-                    import_data(conn, self.body(limit=20_000_000))
-                    return self.send(200, state(conn, self.user), headers={"Cache-Control": "no-store"})
+                    import_data(conn, self.body(limit=20_000_000), self.month)
+                    return self.send(200, state(conn, self.user, self.month), headers={"Cache-Control": "no-store"})
                 if not parts or parts[0] not in TABLES:
                     return self.send(404, {"error": "not found"})
 
@@ -451,14 +497,19 @@ class Handler(BaseHTTPRequestHandler):
                     raise BadRequest("bad id")
                 if method == "DELETE" and rid:
                     conn.execute(f"DELETE FROM {TABLES[coll]} WHERE rowid=?", (int(rid),))
+                    if coll == "bills":
+                        conn.execute("DELETE FROM auto_log WHERE bill_id=?", (int(rid),))
                 elif (method, coll) in ROUTES and (method == "POST") == (rid is None):
                     sql, parse = ROUTES[(method, coll)]
-                    args = parse(self.body()) + ((int(rid),) if rid else ())
+                    args = parse(self.body())
+                    if coll == "bills":
+                        args += (args[5], self.month)
+                    args += (int(rid),) if rid else ()
                     conn.execute(sql, args)
                 else:
                     return self.send(405, {"error": "method not allowed"})
                 conn.commit()
-                return self.send(200, state(conn, self.user), headers={"Cache-Control": "no-store"})
+                return self.send(200, state(conn, self.user, self.month), headers={"Cache-Control": "no-store"})
             finally:
                 conn.close()
         except BadRequest as e:
